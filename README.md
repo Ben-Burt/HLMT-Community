@@ -10,7 +10,7 @@ Self-hosted network monitoring, syslog, SNMP and live firewall visibility.
 
 HLMT was created to provide home lab users with network visibility without the complexity of deploying and maintaining multiple monitoring applications.
 
-Built in Go with an embedded SQLite database, HLMT runs as a single application with no external database server or Grafana requirements.
+The free stacks are powerful, but you end up maintaining a monitoring system instead of your lab. HLMT does the few things a home lab needs, and does them out of the box.
 
 ### Key Features
 
