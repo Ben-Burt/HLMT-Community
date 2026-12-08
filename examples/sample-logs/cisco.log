@@ -1,0 +1,40 @@
+# Sanitised example syslog lines, as used in the starter parsers' samples.
+# Public addresses use documentation ranges (192.0.2.x, 198.51.100.x, 203.0.113.x);
+# private addresses, names, MACs and serial numbers are made up.
+
+# Cisco ASA: connection denied
+<164>%ASA-4-106023: Deny tcp src outside:203.0.113.9/46857 dst inside:192.168.1.20/443 by access-group "OUTSIDE" [0x5063b82f, 0x0]
+<166>%ASA-6-106015: Deny TCP (no connection) from 192.168.1.65/2278 to 198.51.100.83/80 flags RST on interface inside
+
+# Cisco ASA: connection built/torn down
+<166>%ASA-6-302013: Built inbound TCP connection 733280 for outside:203.0.113.9/51606 (203.0.113.9/51606) to inside:192.168.1.70/80 (192.168.1.70/80)
+<166>%ASA-6-302014: Teardown TCP connection 733280 for outside:203.0.113.9/51606 to inside:192.168.1.70/80 duration 0:00:00 bytes 0 TCP Reset-O
+
+# Cisco ACL denied (IOS)
+<190>123: *Nov 24 10:00:00.000: %SEC-6-IPACCESSLOGP: list 185 denied tcp 172.16.1.92(59078) -> 192.168.2.1(417), 1 packet
+
+# Cisco: interface down
+<187>124: *Nov 24 10:00:00.000: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down
+<189>125: *Nov 24 10:00:01.000: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down
+
+# Cisco: interface up
+<187>126: *Nov 24 10:01:00.000: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up
+
+# Cisco: login
+<189>%SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: admin] [Source: 192.168.1.10] [localport: 22] at 10:00:00 AEDT Tue Nov 24 2026
+<166>%ASA-6-605005: Login permitted from 192.168.1.10/51234 to inside:192.168.1.1/ssh for user "admin"
+
+# Cisco: failed login
+<188>%SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 203.0.113.9] [localport: 22] [Reason: Login Authentication Failed] at 10:00:00 AEDT Tue Nov 24 2026
+<166>%ASA-6-113005: AAA user authentication Rejected : reason = AAA failure : server = 192.168.1.2 : user = ***** : user IP = 203.0.113.9
+
+# Cisco ASA: VPN session
+<166>%ASA-6-113039: Group <GroupPolicy_VPN> User <jsmith> IP <203.0.113.50> AnyConnect parent session started.
+<164>%ASA-4-113019: Group = VPN, Username = jsmith, IP = 203.0.113.50, Session disconnected. Session Type: SSL, Duration: 1h:02m:03s, Bytes xmt: 1234, Bytes rcv: 5678, Reason: User Requested
+
+# Cisco: config change
+<189>%SYS-5-CONFIG_I: Configured from console by admin on vty0 (192.168.1.10)
+<165>%ASA-5-111008: User 'admin' executed the 'write memory' command.
+
+# Cisco: restarted
+<189>%SYS-5-RESTART: System restarted --

@@ -1,0 +1,79 @@
+{
+  "format": "hlmt-parsers",
+  "version": 1,
+  "exported": "2026-12-08T00:00:00Z",
+  "parsers": [
+    {
+      "name": "Cisco ASA: connection denied",
+      "description": "ASA denies: 106023 (access-group), 106015, 106001 and 106006.",
+      "pattern": "(?:Deny (?P<proto>\\w+) src (?P<srcif>[^:\\s]+):(?P<src>[^/\\s]+)/(?P<sport>\\d+) dst (?P<dstif>[^:\\s]+):(?P<dst>[^/\\s]+)/(?P<dport>\\d+) by access-group \"(?P<acl>[^\"]+)\"|Deny (?P<proto>\\w+) \\(no connection\\) from (?P<src>[^/\\s]+)/(?P<sport>\\d+) to (?P<dst>[^/\\s]+)/(?P<dport>\\d+)|Inbound (?P<proto>\\w+) connection denied from (?P<src>[^/\\s]+)/(?P<sport>\\d+) to (?P<dst>[^/\\s]+)/(?P<dport>\\d+)|Deny inbound (?P<proto>\\w+) from (?P<src>[^/\\s]+)/(?P<sport>\\d+) to (?P<dst>[^/\\s]+)/(?P<dport>\\d+))",
+      "category": "Firewall block",
+      "sample": "<164>%ASA-4-106023: Deny tcp src outside:203.0.113.9/46857 dst inside:192.168.1.20/443 by access-group \"OUTSIDE\" [0x5063b82f, 0x0]\n<166>%ASA-6-106015: Deny TCP (no connection) from 192.168.1.65/2278 to 198.51.100.83/80 flags RST on interface inside"
+    },
+    {
+      "name": "Cisco ASA: connection built/torn down",
+      "description": "ASA 302013/302014 session logs. Hidden by default because there's one per connection.",
+      "pattern": "(?P<event>Built|Teardown) (?:inbound |outbound )?(?P<proto>TCP|UDP|GRE|SCTP) connection (?P<conn>\\d+) for (?P<srcif>[^:\\s]+):(?P<src>[^/\\s]+)/(?P<sport>\\d+).*? to (?P<dstif>[^:\\s]+):(?P<dst>[^/\\s]+)/(?P<dport>\\d+)",
+      "category": "firewall",
+      "action": "hide",
+      "sample": "<166>%ASA-6-302013: Built inbound TCP connection 733280 for outside:203.0.113.9/51606 (203.0.113.9/51606) to inside:192.168.1.70/80 (192.168.1.70/80)\n<166>%ASA-6-302014: Teardown TCP connection 733280 for outside:203.0.113.9/51606 to inside:192.168.1.70/80 duration 0:00:00 bytes 0 TCP Reset-O"
+    },
+    {
+      "name": "Cisco ACL denied (IOS)",
+      "description": "IOS access lists with the log keyword (%SEC-6-IPACCESSLOGP).",
+      "pattern": "list (?P<acl>\\S+) denied (?P<proto>\\w+) (?P<src>[0-9a-fA-F.:]+)\\((?P<sport>\\d+)\\)(?: \\([^)]*\\))? -> (?P<dst>[0-9a-fA-F.:]+)\\((?P<dport>\\d+)\\)",
+      "category": "Firewall block",
+      "sample": "<190>123: *Nov 24 10:00:00.000: %SEC-6-IPACCESSLOGP: list 185 denied tcp 172.16.1.92(59078) -> 192.168.2.1(417), 1 packet"
+    },
+    {
+      "name": "Cisco: interface down",
+      "description": "IOS %LINK/%LINEPROTO-UPDOWN and ASA 411002/411004 interface down messages.",
+      "pattern": "Interface (?P<iface>[^,]+), changed state to (?P<state>down|administratively down)",
+      "category": "link_down",
+      "severity": 3,
+      "sample": "<187>124: *Nov 24 10:00:00.000: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down\n<189>125: *Nov 24 10:00:01.000: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down"
+    },
+    {
+      "name": "Cisco: interface up",
+      "description": "IOS %LINK/%LINEPROTO-UPDOWN and ASA 411001/411003 interface up messages.",
+      "pattern": "Interface (?P<iface>[^,]+), changed state to (?P<state>up)\\b",
+      "category": "link_up",
+      "sample": "<187>126: *Nov 24 10:01:00.000: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up"
+    },
+    {
+      "name": "Cisco: login",
+      "description": "IOS SEC_LOGIN-5-LOGIN_SUCCESS, ASA 605005 and ASA 113004.",
+      "pattern": "(?:Login Success \\[user: (?P<user>[^\\]]*)\\] \\[Source: (?P<src>[^\\]]*)\\]|Login permitted from (?P<src>[^/\\s]+)/\\S+ to (?P<iface>[^:\\s]+):[^/\\s]+/(?P<service>\\S+) for user \"(?P<user>[^\"]*)\"|AAA user authentication Successful\\s*:.*?user = (?P<user>\\S+))",
+      "category": "login",
+      "sample": "<189>%SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: admin] [Source: 192.168.1.10] [localport: 22] at 10:00:00 AEDT Tue Nov 24 2026\n<166>%ASA-6-605005: Login permitted from 192.168.1.10/51234 to inside:192.168.1.1/ssh for user \"admin\""
+    },
+    {
+      "name": "Cisco: failed login",
+      "description": "IOS SEC_LOGIN-4-LOGIN_FAILED, ASA 605004 and ASA 113005.",
+      "pattern": "(?:Login failed \\[user: (?P<user>[^\\]]*)\\] \\[Source: (?P<src>[^\\]]*)\\](?: \\[localport: \\d+\\])?(?: \\[Reason: (?P<reason>[^\\]]*)\\])?|Login denied from (?P<src>[^/\\s]+)/\\S+ to (?P<iface>[^:\\s]+):[^/\\s]+/(?P<service>\\S+) for user \"(?P<user>[^\"]*)\"|AAA user authentication Rejected\\s*:\\s*reason = (?P<reason>[^:]+?)\\s*:.*?user = (?P<user>\\S+)(?:.*?user IP = (?P<src>[0-9a-fA-F.:]+))?)",
+      "category": "auth",
+      "sample": "<188>%SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 203.0.113.9] [localport: 22] [Reason: Login Authentication Failed] at 10:00:00 AEDT Tue Nov 24 2026\n<166>%ASA-6-113005: AAA user authentication Rejected : reason = AAA failure : server = 192.168.1.2 : user = ***** : user IP = 203.0.113.9"
+    },
+    {
+      "name": "Cisco ASA: VPN session",
+      "description": "AnyConnect and IPsec remote access sessions (ASA 113039, 722051, 113019).",
+      "pattern": "(?:Group <(?P<group>[^>]*)> User <(?P<user>[^>]*)> IP <(?P<src>[^>]*)> (?P<what>.*?(?:session started|session terminated|Session disconnected|assigned to session)[^.]*)|Group = (?P<group>[^,]*), Username = (?P<user>[^,]*), IP = (?P<src>[^,]*), (?P<what>Session disconnected[^.]*))",
+      "category": "VPN",
+      "sample": "<166>%ASA-6-113039: Group <GroupPolicy_VPN> User <jsmith> IP <203.0.113.50> AnyConnect parent session started.\n<164>%ASA-4-113019: Group = VPN, Username = jsmith, IP = 203.0.113.50, Session disconnected. Session Type: SSL, Duration: 1h:02m:03s, Bytes xmt: 1234, Bytes rcv: 5678, Reason: User Requested"
+    },
+    {
+      "name": "Cisco: config change",
+      "description": "IOS %SYS-5-CONFIG_I and ASA 111008/111010.",
+      "pattern": "(?:Configured from (?P<via>\\S+) by (?P<user>\\S+)(?: on (?P<line>\\S+))?(?: \\((?P<src>[^)]+)\\))?|User '(?P<user>[^']*)'.*? executed (?:the )?'(?P<command>[^']*)')",
+      "category": "Config change",
+      "sample": "<189>%SYS-5-CONFIG_I: Configured from console by admin on vty0 (192.168.1.10)\n<165>%ASA-5-111008: User 'admin' executed the 'write memory' command."
+    },
+    {
+      "name": "Cisco: restarted",
+      "description": "IOS %SYS-5-RESTART and ASA 199002.",
+      "pattern": "(?P<what>System restarted|Startup begin|Startup completed)",
+      "category": "reboot",
+      "sample": "<189>%SYS-5-RESTART: System restarted --"
+    }
+  ]
+}

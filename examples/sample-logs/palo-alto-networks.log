@@ -1,0 +1,27 @@
+# Sanitised example syslog lines, as used in the starter parsers' samples.
+# Public addresses use documentation ranges (192.0.2.x, 198.51.100.x, 203.0.113.x);
+# private addresses, names, MACs and serial numbers are made up.
+
+# Palo Alto: traffic blocked
+<14>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,TRAFFIC,deny,2561,2026/11/24 10:00:00,203.0.113.9,192.168.1.20,0.0.0.0,0.0.0.0,block-inbound,,,ssh,vsys1,untrust,trust,ethernet1/1,,default,2026/11/24 10:00:00,0,1,51515,22,0,0,0x0,tcp,deny,74,74,0,1,2026/11/24 10:00:00,0,any,0,123456,0x0,AU,AU,0,1,0,policy-deny
+
+# Palo Alto: traffic allowed
+<14>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,TRAFFIC,end,2561,2026/11/24 10:00:00,192.168.1.20,8.8.8.8,198.51.100.2,8.8.8.8,allow-out,jsmith,,dns,vsys1,trust,untrust,ethernet1/2,ethernet1/1,default,2026/11/24 10:00:00,4242,1,53000,53,40000,53,0x400019,udp,allow,180,80,100,2,2026/11/24 09:59:59,0,any,0,123457,0x0,AU,US,0,1,1,aged-out
+
+# Palo Alto: URL filtering
+<14>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,THREAT,url,2561,2026/11/24 10:00:00,192.168.1.20,198.51.100.34,198.51.100.2,198.51.100.34,allow-out,jsmith,,web-browsing,vsys1,trust,untrust,ethernet1/2,ethernet1/1,default,2026/11/24 10:00:00,4243,1,53001,80,40001,80,0x40b000,tcp,alert,"example.com/",(9999),computer-and-internet-info,informational,client-to-server
+
+# Palo Alto: threat detected
+<12>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,THREAT,vulnerability,2561,2026/11/24 10:00:00,203.0.113.9,192.168.1.5,0.0.0.0,0.0.0.0,allow-web,,,web-browsing,vsys1,untrust,dmz,ethernet1/1,ethernet1/3,default,2026/11/24 10:00:00,4244,1,44321,443,0,0,0x2000,tcp,reset-both,"login.php","HTTP SQL Injection Attempt(38195)",any,high,client-to-server
+
+# Palo Alto: failed admin login
+<12>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,SYSTEM,auth,2561,2026/11/24 10:00:00,,auth-fail,,0,0,general,medium,"failed authentication for user 'admin'. Reason: Invalid username/password. From: 203.0.113.9.",123458,0x0
+
+# Palo Alto: admin login
+<14>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,SYSTEM,auth,2561,2026/11/24 10:00:00,,auth-success,,0,0,general,informational,"authenticated for user 'admin'.  From: 192.168.1.10.",123459,0x0
+
+# Palo Alto: GlobalProtect VPN
+<14>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,SYSTEM,globalprotect,2561,2026/11/24 10:00:00,,globalprotectgateway-config-succ,GP-GW,0,0,general,informational,"GlobalProtect gateway client configuration generated. User name: jsmith, Private IP: 10.10.10.2, Client version: 6.2.0, Device name: laptop, Client OS version: Windows, VPN type: Device Level VPN.",123460,0x0
+
+# Palo Alto: config change
+<14>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,CONFIG,0,2561,2026/11/24 10:00:00,192.168.1.10,,edit,admin,Web,Succeeded," vsys  vsys1 rulebase security rules  allow-out",123461,0x0

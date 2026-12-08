@@ -1,0 +1,16 @@
+# Sanitised example syslog lines, as used in the starter parsers' samples.
+# Public addresses use documentation ranges (192.0.2.x, 198.51.100.x, 203.0.113.x);
+# private addresses, names, MACs and serial numbers are made up.
+
+# SSH: login
+<6>Nov 24 10:00:00 pve sshd[4242]: Accepted publickey for root from 192.168.1.10 port 51234 ssh2: ED25519 SHA256:abc
+
+# SSH: failed login
+<4>Nov 24 10:00:00 pve sshd[4243]: Failed password for invalid user admin from 203.0.113.9 port 40022 ssh2
+<4>Nov 24 10:00:01 pve sshd[4243]: Invalid user oracle from 203.0.113.9 port 40024
+
+# Time sync
+<6>Nov 24 10:00:00 pve chronyd[900]: Selected source 192.0.2.123 (2.debian.pool.ntp.org)
+
+# Scheduled jobs (cron)
+<6>Nov 24 10:17:01 pve CRON[5050]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)

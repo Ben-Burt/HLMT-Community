@@ -1,0 +1,58 @@
+{
+  "format": "hlmt-parsers",
+  "version": 1,
+  "exported": "2026-12-08T00:00:00Z",
+  "parsers": [
+    {
+      "name": "FortiGate: traffic blocked",
+      "description": "FortiGate traffic logs for denied sessions. Needs traffic logging on the policy.",
+      "pattern": "\\btype=\"?traffic\"?.*?\\bsrcip=(?P<src>[0-9a-fA-F.:]+)(?:.*?\\bsrcport=(?P<sport>\\d+))?.*?\\bdstip=(?P<dst>[0-9a-fA-F.:]+)(?:.*?\\bdstport=(?P<dport>\\d+))?.*?\\baction=\"?(?P<action>deny|block|blocked|drop|dropped|server-rst|client-rst)\"?(?:.*?\\bpolicyid=(?P<policy>\\d+))?",
+      "category": "Firewall block",
+      "sample": "<4>date=2026-11-24 time=10:00:00 devname=\"FGT60F\" devid=\"FGT60FTK00000000\" logid=\"0000000013\" type=\"traffic\" subtype=\"forward\" level=\"warning\" vd=\"root\" srcip=203.0.113.9 srcport=51515 srcintf=\"wan1\" dstip=192.168.1.20 dstport=22 dstintf=\"internal\" proto=6 action=\"deny\" policyid=0 service=\"SSH\""
+    },
+    {
+      "name": "FortiGate: traffic allowed",
+      "description": "FortiGate sessions that were allowed. Hidden by default because there are a lot.",
+      "pattern": "\\btype=\"?traffic\"?.*?\\bsrcip=(?P<src>[0-9a-fA-F.:]+)(?:.*?\\bsrcport=(?P<sport>\\d+))?.*?\\bdstip=(?P<dst>[0-9a-fA-F.:]+)(?:.*?\\bdstport=(?P<dport>\\d+))?.*?\\baction=\"?(?P<action>accept|close|timeout|start)\"?(?:.*?\\bpolicyid=(?P<policy>\\d+))?",
+      "category": "firewall",
+      "action": "hide",
+      "sample": "<5>date=2026-11-24 time=10:00:00 devname=\"FGT60F\" logid=\"0000000013\" type=\"traffic\" subtype=\"forward\" level=\"notice\" vd=\"root\" srcip=192.168.1.111 srcport=54923 srcintf=\"internal\" dstip=8.8.8.8 dstport=443 dstintf=\"wan1\" sessionid=53159 proto=6 action=\"close\" policyid=1 service=\"HTTPS\""
+    },
+    {
+      "name": "FortiGate: security alert (IPS, AV, web filter)",
+      "description": "FortiGate UTM logs: IPS signatures, antivirus, web filter and application control.",
+      "pattern": "\\btype=\"?(?P<type>utm|ips|virus|webfilter|anomaly)\"?.*?\\bsubtype=\"?(?P<utm>[\\w-]+)\"?(?:.*?\\bsrc(?:ip)?=(?P<src>[0-9a-fA-F.:]+))?(?:.*?\\bdst(?:ip)?=(?P<dst>[0-9a-fA-F.:]+))?(?:.*?\\baction=\"?(?P<action>[\\w-]+)\"?)?(?:.*?\\b(?:attack|virus|catdesc)=\"(?P<threat>[^\"]*)\")?",
+      "category": "Threat",
+      "severity": 4,
+      "sample": "<4>date=2026-11-24 time=10:00:00 devname=\"FGT60F\" logid=\"0419016384\" type=\"utm\" subtype=\"ips\" eventtype=\"signature\" level=\"alert\" vd=\"root\" severity=\"high\" srcip=203.0.113.9 srcport=44321 dstip=192.168.1.5 dstport=1433 action=\"dropped\" attack=\"MS.SQL.Server.Brute.Force\""
+    },
+    {
+      "name": "FortiGate: admin login",
+      "description": "Successful administrator sign-ins to the FortiGate.",
+      "pattern": "\\blogdesc=\"Admin login successful\"(?:.*?\\buser=\"(?P<user>[^\"]*)\")?(?:.*?\\bsrcip=(?P<src>[0-9a-fA-F.:]+))?",
+      "category": "login",
+      "sample": "<6>date=2026-11-24 time=10:00:00 devname=\"FGT60F\" logid=\"0100032001\" type=\"event\" subtype=\"system\" level=\"information\" vd=\"root\" logdesc=\"Admin login successful\" user=\"admin\" ui=\"https(192.168.1.10)\" method=\"https\" srcip=192.168.1.10 action=\"login\" status=\"success\""
+    },
+    {
+      "name": "FortiGate: failed admin login",
+      "description": "Failed administrator sign-ins to the FortiGate.",
+      "pattern": "\\blogdesc=\"Admin login failed\"(?:.*?\\buser=\"(?P<user>[^\"]*)\")?(?:.*?\\bsrcip=(?P<src>[0-9a-fA-F.:]+))?(?:.*?\\breason=\"(?P<reason>[^\"]*)\")?",
+      "category": "auth",
+      "sample": "<1>date=2026-11-24 time=10:00:00 devname=\"FGT60F\" logid=\"0100032002\" type=\"event\" subtype=\"system\" level=\"alert\" vd=\"root\" logdesc=\"Admin login failed\" user=\"admin\" ui=\"https(203.0.113.9)\" method=\"https\" srcip=203.0.113.9 action=\"login\" status=\"failed\" reason=\"passwd_invalid\""
+    },
+    {
+      "name": "FortiGate: VPN tunnel",
+      "description": "SSL VPN and IPsec tunnels coming up and going down.",
+      "pattern": "\\bsubtype=\"?vpn\"?.*?\\blogdesc=\"(?P<what>[^\"]+)\"(?:.*?\\bremip=(?P<remote>[0-9a-fA-F.:]+))?(?:.*?\\buser=\"(?P<user>[^\"]*)\")?",
+      "category": "VPN",
+      "sample": "<5>date=2026-11-24 time=10:00:00 devname=\"FGT60F\" logid=\"0101039947\" type=\"event\" subtype=\"vpn\" level=\"information\" vd=\"root\" logdesc=\"SSL VPN tunnel up\" action=\"tunnel-up\" tunneltype=\"ssl-tunnel\" remip=203.0.113.50 user=\"jsmith\" group=\"vpn-users\""
+    },
+    {
+      "name": "FortiGate: config change",
+      "description": "Someone changed the FortiGate configuration.",
+      "pattern": "\\bsubtype=\"?system\"?.*?\\blogdesc=\"(?P<what>Object attribute configured|Attribute configured|Object configured|Configuration changed|Object deleted|Object added)\"(?:.*?\\buser=\"(?P<user>[^\"]*)\")?(?:.*?\\bcfgpath=\"(?P<path>[^\"]*)\")?",
+      "category": "Config change",
+      "sample": "<6>date=2026-11-24 time=10:00:00 devname=\"FGT60F\" logid=\"0100044547\" type=\"event\" subtype=\"system\" level=\"information\" vd=\"root\" logdesc=\"Object attribute configured\" user=\"admin\" ui=\"GUI(192.168.1.10)\" action=\"Edit\" cfgtid=1234 cfgpath=\"firewall.policy\" cfgobj=\"5\""
+    }
+  ]
+}

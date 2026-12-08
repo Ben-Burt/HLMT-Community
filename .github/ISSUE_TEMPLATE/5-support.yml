@@ -1,0 +1,72 @@
+name: Installation and support request
+description: Help installing, configuring or using HLMT.
+title: "[Support]: "
+labels: ["support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Support here is community-based and best-effort. Check the [guides](https://github.com/Ben-Burt/HLMT-Community/tree/main/guides) and [hlmt.io](https://www.hlmt.io) first; for open-ended questions, [Discussions](https://github.com/Ben-Burt/HLMT-Community/discussions) may be a better fit.
+
+        Never post licence keys, passwords, SNMP community strings, setup codes, `secret.key` or settings exports.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What do you need help with?
+      options:
+        - Installing HLMT
+        - Updating HLMT
+        - Adding a device / SNMP polling
+        - Sending syslog to HLMT
+        - SNMP traps and informs
+        - Parsers
+        - Realtime firewall view
+        - Users, sign-in or two-factor
+        - Backups and moving HLMT
+        - Reverse proxy or HTTPS
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How is HLMT installed (or being installed)?
+      options:
+        - Proxmox LXC (hlmt.io installer)
+        - Docker / Docker Compose
+        - Unraid (template)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: HLMT version
+      placeholder: v0.4.0 (or "not installed yet")
+  - type: input
+    id: platform
+    attributes:
+      label: Host platform
+      placeholder: Proxmox VE 9.1 / Unraid 7.2 / Docker on Ubuntu 24.04 (arm64)
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do, and what's going wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitised logs or error messages
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I've removed secrets, licence keys and personal details from everything above.
+          required: true

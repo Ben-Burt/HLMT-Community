@@ -1,0 +1,62 @@
+name: New parser request
+description: Ask for a syslog parser for a device or log type HLMT doesn't sort yet.
+title: "[Parser request]: <vendor> <log type>"
+labels: ["parser-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A parser is a regular expression that sorts and tags log lines. Requests with **real (sanitised) sample lines** are far easier to fulfil.
+
+        Sanitise every line: replace public IP addresses with `192.0.2.x`, `198.51.100.x` or `203.0.113.x`, user names with `jsmith`, host names with `example-host`, and remove serial numbers, MAC addresses, domains and anything secret.
+
+        Want to write it yourself? See [parsers/README.md](https://github.com/Ben-Burt/HLMT-Community/blob/main/parsers/README.md).
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor and product
+      placeholder: OPNsense firewall
+    validations:
+      required: true
+  - type: input
+    id: model-firmware
+    attributes:
+      label: Model and firmware or software version
+      placeholder: OPNsense 25.7
+    validations:
+      required: true
+  - type: textarea
+    id: samples
+    attributes:
+      label: Sanitised sample log lines
+      description: Several lines of each kind you want parsed, exactly as HLMT shows them on the Events page (sanitised).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What should the parser do?
+      description: The category you'd like, the fields to pull out (src, dst, user, port...), and whether to tag, hide or drop the lines.
+      placeholder: |
+        Category: Firewall block
+        Fields: src, dst, sport, dport, proto, rule
+        Action: tag
+    validations:
+      required: true
+  - type: input
+    id: hlmt-version
+    attributes:
+      label: HLMT version
+      placeholder: v0.4.0
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I've checked parsers/ and HLMT's starter pack, and this isn't covered.
+          required: true
+        - label: I've sanitised the sample lines.
+          required: true
+        - label: I'm happy for a parser built from this request to be published under the MIT licence.
+          required: true

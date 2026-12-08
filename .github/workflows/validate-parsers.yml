@@ -1,0 +1,95 @@
+# Checks parser JSON files against the format HLMT imports.
+#
+# Safety: contributions are treated as data only. On pull requests the
+# validator is built from the BASE branch (trusted code that's already been
+# reviewed and merged), and the pull request's files are checked out
+# separately and only read. Nothing from a pull request is built, installed
+# or run, the token is read-only, and no secrets are used. Patterns are
+# compiled with Go's RE2 engine, which runs in linear time.
+name: Validate parsers
+
+on:
+  pull_request:
+    paths:
+      - "parsers/**"
+      - "examples/**.json"
+      - "tools/validate-parsers/**"
+      - ".github/workflows/validate-parsers.yml"
+  push:
+    branches: [main]
+    paths:
+      - "parsers/**"
+      - "examples/**.json"
+      - "tools/validate-parsers/**"
+      - ".github/workflows/validate-parsers.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-parsers-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the trusted validator
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Pull requests: the base branch, never the contributor's copy.
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          persist-credentials: false
+          sparse-checkout: tools/validate-parsers
+
+      - name: Check out the files to check (read only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: submitted
+          persist-credentials: false
+          sparse-checkout: |
+            parsers
+            examples
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: trusted/tools/validate-parsers/go.mod
+          cache: false
+
+      - name: Build the validator
+        working-directory: trusted/tools/validate-parsers
+        run: go build -trimpath -o "$RUNNER_TEMP/validate-parsers" .
+
+      - name: Validate parser files
+        working-directory: submitted
+        run: |
+          targets="parsers"
+          if [ -d examples ]; then
+            while IFS= read -r -d '' f; do targets="$targets $f"; done \
+              < <(find examples -type f -name '*.json' -print0)
+          fi
+          # shellcheck disable=SC2086
+          "$RUNNER_TEMP/validate-parsers" $targets
+
+  # Tests for the validator itself, only when it changes on main (already
+  # reviewed and merged, so it's trusted).
+  validator-tests:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tools/validate-parsers/go.mod
+          cache: false
+      - name: Test
+        working-directory: tools/validate-parsers
+        run: go vet ./... && go test ./...

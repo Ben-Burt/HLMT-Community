@@ -1,0 +1,57 @@
+name: Feature request
+description: Suggest an idea or improvement for HLMT.
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. HLMT aims to stay simple, so the most useful requests explain the problem you're trying to solve rather than only the solution.
+
+        Requests are read and considered, but there's no promise a feature will be built or when. Upvote existing requests with 👍 instead of adding "+1" comments.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      placeholder: When I ..., I can't ..., so I have to ...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like HLMT to do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds or alternatives you've tried
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - SNMP polling and graphs
+        - Syslog and events
+        - SNMP traps and informs
+        - Parsers
+        - Realtime firewall view
+        - Alerts and notifications
+        - Dashboard and UI
+        - Users, sign-in and security
+        - Installation and updates
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: HLMT version you're using
+      placeholder: v0.4.0
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I've searched existing issues and discussions for this request.
+          required: true

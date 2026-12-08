@@ -1,0 +1,82 @@
+name: Bug report
+description: Something in HLMT doesn't work the way it should.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+
+        **Security problems:** don't report them here. Email **support@hlmt.io** with "Security" in the subject line (see [SECURITY.md](https://github.com/Ben-Burt/HLMT-Community/blob/main/SECURITY.md)).
+
+        **Before you paste anything**, remove passwords, SNMP community strings, API tokens, licence keys, public IP addresses, internal host names and anything else personal. Use `192.0.2.x`, `198.51.100.x` or `203.0.113.x` for public addresses.
+  - type: input
+    id: version
+    attributes:
+      label: HLMT version
+      description: Shown under Settings → Updates.
+      placeholder: v0.4.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How is HLMT installed?
+      options:
+        - Proxmox LXC (hlmt.io installer)
+        - Docker / Docker Compose
+        - Unraid (template)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Host and architecture
+      description: For example Proxmox VE 9.1, Unraid 7.2, Docker 28 on Debian 13, Raspberry Pi 5 (arm64).
+  - type: input
+    id: browser
+    attributes:
+      label: Browser (for dashboard problems)
+      placeholder: Firefox 146 on macOS
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See ...
+  - type: textarea
+    id: device
+    attributes:
+      label: Device involved (if any)
+      description: Vendor, model, firmware, and whether it's SNMP polling, syslog or traps.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitised logs
+      description: "HLMT's own log (`docker logs hlmt` or `journalctl -u hlmt` inside the LXC) or sample syslog lines. Sanitise first."
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. Crop or blur IP addresses, host names, user names and licence details.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I've searched existing issues for this bug.
+          required: true
+        - label: I've removed passwords, tokens, community strings, licence keys and other personal details from everything above.
+          required: true

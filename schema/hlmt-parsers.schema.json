@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ben-Burt/HLMT-Community/blob/main/schema/hlmt-parsers.schema.json",
+  "title": "HLMT parser file",
+  "description": "A file of HLMT syslog/trap parsers, as exported from HLMT's Parsers page (format hlmt-parsers, version 1). For editor hints only: the validator in tools/validate-parsers is what CI uses, and it also compiles each pattern with Go's RE2 regular expression engine.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "parsers"],
+  "properties": {
+    "format": { "const": "hlmt-parsers" },
+    "version": { "const": 1 },
+    "exported": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the file was exported (RFC 3339, UTC). Optional."
+    },
+    "parsers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/parser" }
+    }
+  },
+  "$defs": {
+    "parser": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "pattern"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80, "description": "Shown on the Parsers page. Start with the vendor, e.g. \"OPNsense: firewall blocked\"." },
+        "description": { "type": "string", "description": "What it matches and anything the user must turn on first." },
+        "source": { "enum": ["syslog", "trap"], "description": "Only match syslog messages or only SNMP traps. Leave out to match both." },
+        "app": { "type": "string", "maxLength": 2000, "description": "Optional RE2 regular expression matched against the syslog app/tag (e.g. \"^sshd\")." },
+        "pattern": { "type": "string", "minLength": 1, "maxLength": 2000, "description": "RE2 regular expression matched against the message. Named groups (?P<name>...) become event fields." },
+        "ignore_case": { "type": "boolean", "default": true, "description": "Match without regard to case. Defaults to true; set false for case-sensitive matching." },
+        "category": { "type": "string", "maxLength": 40, "description": "The event type to tag matches with. Required unless action is \"drop\"." },
+        "severity": { "type": "integer", "minimum": -1, "maximum": 7, "description": "Syslog severity to set (0 emergency ... 7 debug). Leave out to keep the event's own." },
+        "action": { "enum": ["tag", "hide", "drop"], "default": "tag", "description": "tag: set the category; hide: set it and hide from default views; drop: don't store the event." },
+        "enabled": { "type": "boolean", "default": true },
+        "sample": { "type": "string", "maxLength": 20000, "description": "Sanitised example log lines, one per line. Shown in the parser's tester." }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "action": { "const": "drop" } }, "required": ["action"] },
+          "else": { "required": ["category"], "properties": { "category": { "minLength": 1 } } }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# Sanitised example syslog lines, as used in the starter parsers' samples.
+# Public addresses use documentation ranges (192.0.2.x, 198.51.100.x, 203.0.113.x);
+# private addresses, names, MACs and serial numbers are made up.
+
+# Proxmox: task failed
+<3>Nov 24 10:00:00 pve pvedaemon[1500]: <root@pam> end task UPID:pve:0000A1B2:0012C3D4:6743ABCD:qmstart:101:root@pam: start failed: QEMU exited with code 1
+
+# Proxmox: VM or container started/stopped
+<6>Nov 24 10:00:00 pve pvedaemon[1500]: <root@pam> starting task UPID:pve:0000A1B2:0012C3D4:6743ABCD:qmstart:101:root@pam:
+<6>Nov 24 10:00:02 pve pvedaemon[1500]: <root@pam> end task UPID:pve:0000A1B2:0012C3D4:6743ABCD:qmstart:101:root@pam: OK
+
+# Proxmox: backup job
+<6>Nov 24 01:00:00 pve pvescheduler[2100]: <root@pam> starting task UPID:pve:00003A1B:0001F2C3:6743ABCD:vzdump::root@pam:
+
+# Proxmox: cluster and quorum
+<5>Nov 24 10:00:00 pve corosync[1200]:   [QUORUM] This node is within the primary component and will provide service.

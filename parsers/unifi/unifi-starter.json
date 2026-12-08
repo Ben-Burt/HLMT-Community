@@ -1,0 +1,86 @@
+{
+  "format": "hlmt-parsers",
+  "version": 1,
+  "exported": "2026-12-08T00:00:00Z",
+  "parsers": [
+    {
+      "name": "UniFi: firewall blocked",
+      "description": "UniFi gateway firewall drops and rejects, with source, destination and port. Turn on logging for the rule in UniFi Network first.",
+      "app": "^kernel$",
+      "pattern": "^\\[(?P<rule_id>[^\\]]*-(?:D|R|DROP|REJECT)(?:-[^\\]]*)?)\\](?:\\s+DESCR=\"(?P<rule>[^\"]*)\")?.*?\\bSRC=(?P<src>\\S+) DST=(?P<dst>\\S+).*?\\bPROTO=(?P<proto>\\S+)(?:.*?\\bSPT=(?P<sport>\\d+) DPT=(?P<dport>\\d+))?",
+      "category": "Firewall block",
+      "sample": "<4>Nov 24 10:00:00 UDM-SE kernel: [WAN_IN-D-2147483647] IN=eth8 OUT=br0 MAC=aa:bb:cc:dd:ee:ff SRC=203.0.113.9 DST=192.168.1.20 LEN=60 TOS=0x00 PREC=0x00 TTL=50 ID=0 DF PROTO=TCP SPT=51515 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0"
+    },
+    {
+      "name": "UniFi: firewall allowed",
+      "description": "Traffic a logged UniFi allow rule let through. Hidden by default because it can be very chatty.",
+      "app": "^kernel$",
+      "pattern": "^\\[(?P<rule_id>[^\\]]*-(?:A|ACCEPT)(?:-[^\\]]*)?)\\](?:\\s+DESCR=\"(?P<rule>[^\"]*)\")?.*?\\bSRC=(?P<src>\\S+) DST=(?P<dst>\\S+).*?\\bPROTO=(?P<proto>\\S+)(?:.*?\\bSPT=(?P<sport>\\d+) DPT=(?P<dport>\\d+))?",
+      "category": "firewall",
+      "action": "hide",
+      "sample": "<6>Nov 24 10:00:00 UDM-SE kernel: [LAN_IN-A-4000] IN=br0 OUT=eth8 MAC=aa:bb:cc:dd:ee:ff SRC=192.168.1.20 DST=1.1.1.1 LEN=60 PROTO=UDP SPT=40000 DPT=53 LEN=40"
+    },
+    {
+      "name": "UniFi: threat detected (IDS/IPS)",
+      "description": "Suricata alerts from UniFi Threat Management (IDS/IPS).",
+      "pattern": "\\[\\d+:(?P<sid>\\d+):\\d+\\] (?P<signature>.+?) \\[Classification: (?P<class>[^\\]]*)\\](?:.*?\\{(?P<proto>\\w+)\\} (?P<src>[0-9.]+):(?P<sport>\\d+) -> (?P<dst>[0-9.]+):(?P<dport>\\d+))?",
+      "category": "Threat",
+      "severity": 4,
+      "sample": "<4>Nov 24 10:00:00 UDM-SE suricata[1234]: [1:2010935:3] ET SCAN Suspicious inbound to MSSQL port 1433 [Classification: Potentially Bad Traffic] [Priority: 2] {TCP} 203.0.113.9:44321 -> 192.168.1.5:1433"
+    },
+    {
+      "name": "UniFi: Wi-Fi client joined or left",
+      "description": "Clients associating with and leaving UniFi access points.",
+      "pattern": "(?:STA (?P<mac>[0-9a-fA-F]{2}(?::[0-9a-fA-F]{2}){5}) IEEE 802\\.11: (?P<event>associated|disassociated|deauthenticated)|EVENT_STA_(?P<event>JOIN|LEAVE)\\b.*?(?P<mac>[0-9a-fA-F]{2}(?::[0-9a-fA-F]{2}){5}))",
+      "category": "Wi-Fi client",
+      "sample": "<6>Nov 24 10:00:00 U6-Lite hostapd: ath2: STA 02:00:5e:10:00:06 IEEE 802.11: associated\n<6>Nov 24 10:05:00 U6-Lite stahtd: EVENT_STA_LEAVE ath2: 02:00:5e:10:00:06 / 2"
+    },
+    {
+      "name": "DHCP lease handed out",
+      "description": "dnsmasq DHCP leases (UniFi gateways and many routers). Hidden by default because renewals are frequent.",
+      "app": "^dnsmasq",
+      "pattern": "^DHCPACK\\((?P<iface>[^)]+)\\) (?P<ip>\\S+) (?P<mac>[0-9a-fA-F:]{17})(?: (?P<host>\\S+))?",
+      "category": "DHCP",
+      "action": "hide",
+      "sample": "<6>Nov 24 10:00:00 UDM-SE dnsmasq-dhcp[2345]: DHCPACK(br0) 192.168.1.57 02:00:5e:10:00:06 Example-Phone"
+    },
+    {
+      "name": "UniFi: Wi-Fi client roamed",
+      "description": "A Wi-Fi client moved from one UniFi access point to another. This is normal and informational, not a device going offline. Needs UniFi Network to send CEF syslog to HLMT.",
+      "pattern": "^CEF:\\d+\\|Ubiquiti\\|UniFi[^|]*\\|[^|]*\\|[^|]*\\|(?P<event>[^|]*\\bRoam\\w*[^|]*)\\|[^|]*\\|(?:.*?\\bUNIFIhost=(?P<console>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIlastConnectedToDeviceName=(?P<from_ap>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIconnectedToDeviceName=(?P<ap>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIclientAlias=(?P<client>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIclientHostname=(?P<hostname>\\S+))?(?:.*?\\bUNIFIclientIp=(?P<ip>\\S+))?(?:.*?\\bUNIFIclientMac=(?P<mac>\\S+))?(?:.*?\\bUNIFIwifiName=(?P<wifi>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bmsg=(?P<msg>.+))?",
+      "category": "Client roam",
+      "severity": 6,
+      "sample": "<14>Nov 30 13:02:11 Example-Gateway CEF:0|Ubiquiti|UniFi Network|9.3.33|403|WiFi Client Roamed|1|UNIFIcategory=Monitoring UNIFIsubCategory=WiFi UNIFIhost=Example Gateway UNIFIlastConnectedToDeviceName=AP Hallway UNIFIlastConnectedToDeviceMac=02:00:5e:10:00:01 UNIFIconnectedToDeviceName=AP Study UNIFIconnectedToDeviceMac=02:00:5e:10:00:02 UNIFIclientAlias=Example Phone UNIFIclientHostname=Example-Phone UNIFIclientIp=192.168.10.57 UNIFIclientMac=02:00:5e:10:00:06 UNIFIwifiName=Example-WiFi UNIFIwifiBand=5 GHz UNIFIutcTime=2026-12-01T02:02:11.120Z msg=Example Phone roamed from AP Hallway to AP Study."
+    },
+    {
+      "name": "UniFi: client connected or disconnected",
+      "description": "A Wi-Fi or wired client joined or left the network. Informational: a phone leaving Wi-Fi isn't a device going offline. Keep it above the device offline and online parsers. Needs UniFi Network to send CEF syslog to HLMT.",
+      "pattern": "^CEF:\\d+\\|Ubiquiti\\|UniFi[^|]*\\|[^|]*\\|[^|]*\\|(?P<event>[^|]*\\bClient\\b[^|]*)\\|[^|]*\\|(?:.*?\\bUNIFIhost=(?P<console>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIlastConnectedToDeviceName=(?P<from_ap>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIconnectedToDeviceName=(?P<ap>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIclientAlias=(?P<client>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIclientHostname=(?P<hostname>\\S+))?(?:.*?\\bUNIFIclientIp=(?P<ip>\\S+))?(?:.*?\\bUNIFIclientMac=(?P<mac>\\S+))?(?:.*?\\bUNIFIwifiName=(?P<wifi>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bmsg=(?P<msg>.+))?",
+      "category": "Client connection",
+      "severity": 6,
+      "sample": "<12>Nov 30 13:05:40 Example-Gateway CEF:0|Ubiquiti|UniFi Network|9.3.33|401|WiFi Client Disconnected|2|UNIFIcategory=Monitoring UNIFIsubCategory=WiFi UNIFIhost=Example Gateway UNIFIlastConnectedToDeviceName=AP Study UNIFIlastConnectedToDeviceIp=192.168.10.161 UNIFIlastConnectedToDeviceMac=02:00:5e:10:00:02 UNIFIlastConnectedToDeviceModel=U6-Lite UNIFIclientAlias=Apple Watch UNIFIclientHostname=Apple-Watch UNIFIclientIp=192.168.10.178 UNIFIclientMac=02:00:5e:10:00:04 UNIFIwifiName=Example-WiFi UNIFIwifiBand=5 GHz UNIFIlastConnectedToWiFiRssi=-71 UNIFIduration=2h 14m msg=Apple Watch disconnected from Example-WiFi.\n<14>Nov 30 13:06:02 Example-Gateway CEF:0|Ubiquiti|UniFi Network|9.3.33|400|WiFi Client Connected|1|UNIFIcategory=Monitoring UNIFIsubCategory=WiFi UNIFIhost=Example Gateway UNIFIconnectedToDeviceName=AP Hallway UNIFIconnectedToDeviceMac=02:00:5e:10:00:01 UNIFIclientAlias=Apple Watch UNIFIclientHostname=Apple-Watch UNIFIclientIp=192.168.10.178 UNIFIclientMac=02:00:5e:10:00:04 UNIFIwifiName=Example-WiFi UNIFIwifiBand=5 GHz msg=Apple Watch connected to Example-WiFi.\n<14>Nov 30 13:07:15 Example-Gateway CEF:0|Ubiquiti|UniFi Network|9.3.33|410|Wired Client Disconnected|2|UNIFIcategory=Monitoring UNIFIsubCategory=Wired UNIFIhost=Example Gateway UNIFIlastConnectedToDeviceName=USW Enterprise 8 PoE UNIFIlastConnectedToDevicePort=5 UNIFIclientAlias=Office Printer UNIFIclientIp=192.168.10.40 UNIFIclientMac=02:00:5e:10:00:05 msg=Office Printer disconnected from USW Enterprise 8 PoE port 5."
+    },
+    {
+      "name": "UniFi: device offline",
+      "description": "A UniFi access point, switch or other device stopped responding, with its name, model, IP and the switch port it's plugged into. Wi-Fi and wired client events are left to the client parsers. Needs UniFi Network to send CEF syslog to HLMT.",
+      "pattern": "^CEF:\\d+\\|Ubiquiti\\|UniFi[^|]*\\|[^|]*\\|[^|]*\\|(?P<event>[^|]*\\b(?:Offline|Disconnected)\\b[^|]*)\\|[^|]*\\|(?:.*?\\bUNIFIhost=(?P<console>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIdeviceMac=(?P<mac>\\S+))(?:.*?\\bUNIFIdeviceName=(?P<device>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIdeviceModel=(?P<model>\\S+))?(?:.*?\\bUNIFIdeviceIp=(?P<ip>\\S+))?(?:.*?\\bUNIFIconnectedToDeviceName=(?P<uplink>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIconnectedToDevicePort=(?P<port>\\S+))?(?:.*?\\bmsg=(?P<msg>.+))?",
+      "category": "Device offline",
+      "severity": 4,
+      "sample": "<12>Nov 28 12:39:47 Example-Gateway CEF:0|Ubiquiti|UniFi Network|11.1.58|512|Device Offline|8|UNIFIcategory=UniFi Devices UNIFIhost=Example Gateway UNIFIdeviceMac=02:00:5e:10:00:01 UNIFIdeviceName=AP Hallway UNIFIdeviceModel=U7-Pro UNIFIdeviceIp=192.168.10.159 UNIFIdeviceVersion=8.8.14 UNIFIconnectedToDeviceName=USW Enterprise 8 PoE UNIFIconnectedToDevicePort=1 UNIFIconnectedToDeviceIp=192.168.10.55 UNIFIconnectedToDeviceMac=02:00:5e:10:00:03 UNIFIconnectedToDeviceModel=USW-Enterprise-8-PoE UNIFIconnectedToDeviceVersion=7.6.11 UNIFIreference=https://help.ui.com/hc/en-us/articles/7258465146519 UNIFIutcTime=2026-11-28T01:39:47.807Z msg=AP Hallway went offline."
+    },
+    {
+      "name": "UniFi: device online",
+      "description": "A UniFi device came back online or reconnected. Wi-Fi and wired client events are left to the client parsers. Needs UniFi Network to send CEF syslog to HLMT.",
+      "pattern": "^CEF:\\d+\\|Ubiquiti\\|UniFi[^|]*\\|[^|]*\\|[^|]*\\|(?P<event>[^|]*\\b(?:Online|Reconnected|Connected)\\b[^|]*)\\|[^|]*\\|(?:.*?\\bUNIFIhost=(?P<console>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIdeviceMac=(?P<mac>\\S+))(?:.*?\\bUNIFIdeviceName=(?P<device>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIdeviceModel=(?P<model>\\S+))?(?:.*?\\bUNIFIdeviceIp=(?P<ip>\\S+))?(?:.*?\\bUNIFIconnectedToDeviceName=(?P<uplink>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIconnectedToDevicePort=(?P<port>\\S+))?(?:.*?\\bmsg=(?P<msg>.+))?",
+      "category": "Device online",
+      "sample": "<14>Nov 28 12:44:02 Example-Gateway CEF:0|Ubiquiti|UniFi Network|11.1.58|513|Device Online|2|UNIFIcategory=UniFi Devices UNIFIhost=Example Gateway UNIFIdeviceMac=02:00:5e:10:00:01 UNIFIdeviceName=AP Hallway UNIFIdeviceModel=U7-Pro UNIFIdeviceIp=192.168.10.159 UNIFIdeviceVersion=8.8.14 UNIFIconnectedToDeviceName=USW Enterprise 8 PoE UNIFIconnectedToDevicePort=1 UNIFIconnectedToDeviceIp=192.168.10.55 UNIFIconnectedToDeviceMac=02:00:5e:10:00:03 UNIFIconnectedToDeviceModel=USW-Enterprise-8-PoE UNIFIconnectedToDeviceVersion=7.6.11 UNIFIreference=https://help.ui.com/hc/en-us/articles/7258465146519 UNIFIutcTime=2026-11-28T01:39:47.807Z msg=AP Hallway is back online.\n<14>Nov 28 12:50:10 Example-Gateway CEF:0|Ubiquiti|UniFi Network|11.1.58|514|Device Reconnected|2|UNIFIcategory=UniFi Devices UNIFIhost=Example Gateway UNIFIdeviceMac=02:00:5e:10:00:01 UNIFIdeviceName=AP Hallway UNIFIdeviceModel=U7-Pro UNIFIdeviceIp=192.168.10.159 UNIFIdeviceVersion=8.8.14 UNIFIconnectedToDeviceName=USW Enterprise 8 PoE UNIFIconnectedToDevicePort=1 UNIFIconnectedToDeviceIp=192.168.10.55 UNIFIconnectedToDeviceMac=02:00:5e:10:00:03 UNIFIconnectedToDeviceModel=USW-Enterprise-8-PoE UNIFIconnectedToDeviceVersion=7.6.11 UNIFIreference=https://help.ui.com/hc/en-us/articles/7258465146519 UNIFIutcTime=2026-11-28T01:39:47.807Z msg=AP Hallway reconnected."
+    },
+    {
+      "name": "UniFi: other device event",
+      "description": "Any other UniFi Devices event sent as CEF syslog (restarts, upgrades, adoption and so on). Keep it below the device offline and online parsers.",
+      "pattern": "^CEF:\\d+\\|Ubiquiti\\|UniFi[^|]*\\|[^|]*\\|[^|]*\\|(?P<event>[^|]*)\\|[^|]*\\|(?:.*?\\bUNIFIcategory=UniFi Devices\\b)(?:.*?\\bUNIFIhost=(?P<console>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIdeviceMac=(?P<mac>\\S+))?(?:.*?\\bUNIFIdeviceName=(?P<device>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIdeviceModel=(?P<model>\\S+))?(?:.*?\\bUNIFIdeviceIp=(?P<ip>\\S+))?(?:.*?\\bUNIFIconnectedToDeviceName=(?P<uplink>[^ =]+(?: [^ =]+)*)(?: |$))?(?:.*?\\bUNIFIconnectedToDevicePort=(?P<port>\\S+))?(?:.*?\\bmsg=(?P<msg>.+))?",
+      "category": "UniFi device",
+      "sample": "<14>Nov 28 12:44:02 Example-Gateway CEF:0|Ubiquiti|UniFi Network|11.1.58|520|Device Restarted|2|UNIFIcategory=UniFi Devices UNIFIhost=Example Gateway UNIFIdeviceMac=02:00:5e:10:00:01 UNIFIdeviceName=AP Hallway UNIFIdeviceModel=U7-Pro UNIFIdeviceIp=192.168.10.159 UNIFIdeviceVersion=8.8.14 UNIFIconnectedToDeviceName=USW Enterprise 8 PoE UNIFIconnectedToDevicePort=1 UNIFIconnectedToDeviceIp=192.168.10.55 UNIFIconnectedToDeviceMac=02:00:5e:10:00:03 UNIFIconnectedToDeviceModel=USW-Enterprise-8-PoE UNIFIconnectedToDeviceVersion=7.6.11 UNIFIreference=https://help.ui.com/hc/en-us/articles/7258465146519 UNIFIutcTime=2026-11-28T01:39:47.807Z msg=AP Hallway was restarted."
+    }
+  ]
+}

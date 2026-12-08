@@ -1,0 +1,60 @@
+{
+  "format": "hlmt-parsers",
+  "version": 1,
+  "exported": "2026-12-08T00:00:00Z",
+  "parsers": [
+    {
+      "name": "Synology: file access",
+      "description": "Per-file SMB/NFS/AFP transfer logs (read, write, delete...). Hidden by default because there can be thousands a day.",
+      "pattern": "^WinFileService Event: (?P<event>[^,]+)(?:, Path: (?P<path>[^,]+))?(?:, File/Folder: (?P<type>[^,]+))?(?:, Size: (?P<size>[^,]+))?(?:, User: (?P<user>[^,]+))?(?:, IP: (?P<src>[^,\\s]+))?",
+      "category": "file_access",
+      "action": "hide",
+      "sample": "<14>Nov 24 10:00:00 NAS WinFileService Event: write, Path: /volume1/docs/report.pdf, File/Folder: File, Size: 1.20 MB, User: jsmith, IP: 192.168.1.10"
+    },
+    {
+      "name": "Synology: sign-in",
+      "description": "Successful DSM, SMB, FTP and other sign-ins from the Synology connection log.",
+      "pattern": "User \\[(?P<user>[^\\]]*)\\] from \\[(?P<src>[^\\]]*)\\] (?:signed|logged) in to \\[(?P<service>[^\\]]*)\\] successfully",
+      "category": "login",
+      "sample": "<6>Nov 24 10:00:00 NAS Connection: User [jsmith] from [192.168.1.10] signed in to [DSM] successfully via [password]."
+    },
+    {
+      "name": "Synology: failed sign-in",
+      "description": "Failed sign-ins from the Synology connection log.",
+      "pattern": "User \\[(?P<user>[^\\]]*)\\] from \\[(?P<src>[^\\]]*)\\] failed to (?:sign|log) in to \\[(?P<service>[^\\]]*)\\]",
+      "category": "auth",
+      "sample": "<4>Nov 24 10:00:00 NAS Connection: User [admin] from [203.0.113.9] failed to sign in to [DSM] via [password] due to authorization failure."
+    },
+    {
+      "name": "Synology: IP blocked",
+      "description": "Auto Block kicking in after repeated failed sign-ins.",
+      "pattern": "Host \\[(?P<src>[^\\]]+)\\] was blocked via \\[(?P<service>[^\\]]+)\\]",
+      "category": "Firewall block",
+      "severity": 4,
+      "sample": "<4>Nov 24 10:00:00 NAS Connection: Host [203.0.113.9] was blocked via [SSH]."
+    },
+    {
+      "name": "Synology: backup failed",
+      "description": "Hyper Backup and other Synology backup tasks that failed or only partly finished.",
+      "pattern": "(?:Failed to run backup task \\[(?P<task>[^\\]]+)\\]|(?:Backup task|Task) \\[(?P<task>[^\\]]+)\\] (?:has )?(?:failed|partially completed|was cancelled|is cancelled))",
+      "category": "Backup",
+      "severity": 3,
+      "sample": "<3>Nov 24 03:00:00 NAS Hyper_Backup: [Local] Backup task [Nightly to USB] failed."
+    },
+    {
+      "name": "Synology: backup finished",
+      "description": "Hyper Backup and other Synology backup tasks that finished.",
+      "pattern": "(?:Backup task|Task) \\[(?P<task>[^\\]]+)\\] (?:has )?(?:completed|finished)(?: successfully)?",
+      "category": "Backup",
+      "sample": "<6>Nov 24 03:20:00 NAS Hyper_Backup: [Local] Backup task [Nightly to USB] completed."
+    },
+    {
+      "name": "Synology: disk or volume problem",
+      "description": "Disk health and storage pool warnings.",
+      "pattern": "(?P<what>Volume|Storage Pool|Disk|Drive|SSD Cache) \\[?(?P<id>[^\\]\\s]+)\\]?.*?\\b(?P<state>degraded|crashed|failed|bad sectors?|abnormal|is full|will be full|overheated)",
+      "category": "Storage",
+      "severity": 2,
+      "sample": "<2>Nov 24 10:00:00 NAS System: Storage Pool [1] on NAS was degraded. Please repair it."
+    }
+  ]
+}

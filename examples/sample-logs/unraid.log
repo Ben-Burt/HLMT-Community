@@ -1,0 +1,45 @@
+# Sanitised example syslog lines, as used in the starter parsers' samples.
+# Public addresses use documentation ranges (192.0.2.x, 198.51.100.x, 203.0.113.x);
+# private addresses, names, MACs and serial numbers are made up.
+
+# Unraid: web UI sign-in
+<13>Dec  4 09:15:02 Tower webGUI: Successful login user root from 192.168.10.25
+
+# Unraid: failed web UI sign-in
+<13>Dec  4 09:14:40 Tower webGUI: Unsuccessful login user root from 192.168.10.25. 
+<13>Dec  4 09:14:58 Tower webgui: Unsuccessful login user admin from 203.0.113.9. Ignoring login attempts for 30 seconds.
+
+# Unraid: array started or stopped
+<6>Dec  4 08:00:12 Tower kernel: mdcmd (36): start STOPPED
+<13>Dec  4 08:00:15 Tower emhttpd: Mounting disks...
+<13>Dec  4 08:00:31 Tower emhttpd: Starting services...
+<13>Dec  4 18:30:00 Tower emhttpd: Stopping services...
+<13>Dec  4 18:30:04 Tower emhttpd: Unmounting disks...
+<13>Dec  4 18:30:05 Tower emhttpd: Retry unmounting user share(s)...
+<6>Dec  4 18:30:20 Tower kernel: mdcmd (44): stop
+
+# Unraid: disk read or write error
+<3>Jan 29 22:15:25 Tower kernel: md: disk1 write error, sector=10097871664
+<3>Jan 29 22:15:25 Tower kernel: md: disk1 read error, sector=6074046160
+
+# Unraid: parity errors found
+<4>Feb  1 01:27:36 Tower kernel: md: recovery thread: P corrected, sector=1072051656
+<4>Feb  1 01:27:36 Tower kernel: md: recovery thread: Q incorrect, sector=1072051664
+
+# Unraid: parity check
+<6>Feb  1 00:00:01 Tower kernel: mdcmd (59): check nocorrect
+<6>Feb  1 00:00:01 Tower kernel: md: recovery thread: check P Q ...
+<6>Feb  1 06:10:00 Tower kernel: mdcmd (60): nocheck pause
+<6>Feb  1 07:00:00 Tower kernel: mdcmd (61): check resume
+<6>Feb  1 18:52:49 Tower kernel: md: sync done. time=67967sec
+<6>Feb  1 18:52:49 Tower kernel: md: recovery thread: completion status: 0
+
+# Unraid: alert (disk disabled, overheating...)
+<13>Dec  4 09:30:01 Tower unraid-notify: Unraid Disk 1 error: Alert [TOWER] - Disk 1 in error state (disk dsbl) -- WDC_WD40EFRX-68N32N0_WD-WCC7K1234567 (sdb)
+
+# Unraid: warning (SMART, disk space...)
+<13>Dec  4 09:30:01 Tower unraid-notify: Unraid Disk 2 SMART health [5]: Warning [TOWER] - reallocated sector ct is 8 -- ST8000VN004-2M2101_WSD12345 (sdc)
+<13>Dec  4 09:31:01 Tower unraid-notify: Unraid Cache disk utilization: Warning [TOWER] - Cache is high on usage (91%) -- Samsung_SSD_970_EVO_1TB (nvme0n1)
+
+# Unraid: notice (parity check result...)
+<13>Dec  4 18:52:50 Tower unraid-notify: Unraid Parity-Check: Notice [TOWER] - Parity-Check finished (0 errors) -- Duration: 18 hours, 52 minutes, 47 seconds. Average speed: 117.7 MB/s

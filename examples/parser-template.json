@@ -1,0 +1,15 @@
+{
+  "format": "hlmt-parsers",
+  "version": 1,
+  "parsers": [
+    {
+      "name": "Example: firewall blocked",
+      "description": "Replace with what this matches and anything the user must turn on first.",
+      "app": "^filterlog$",
+      "pattern": "\\bblock\\b.*?\\bsrc=(?P<src>[0-9a-fA-F.:]+)\\s+dst=(?P<dst>[0-9a-fA-F.:]+)(?:.*?\\bdport=(?P<dport>\\d+))?",
+      "category": "Firewall block",
+      "action": "tag",
+      "sample": "<134>Dec  8 10:00:00 example-fw filterlog[1234]: block in on wan proto=tcp src=203.0.113.9 dst=192.168.1.20 dport=22"
+    }
+  ]
+}

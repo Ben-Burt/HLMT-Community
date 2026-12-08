@@ -1,0 +1,153 @@
+name: Device compatibility report
+description: Tell us how HLMT works with a device you own, good or bad.
+title: "[Compatibility]: <vendor> <model>"
+labels: ["device-compatibility", "community-reported"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Compatibility reports help everyone. Reports filed here are listed as **community-reported**: they haven't been tested by the HLMT developer, and a report doesn't mean HLMT officially supports the device. See [COMPATIBILITY.md](https://github.com/Ben-Burt/HLMT-Community/blob/main/COMPATIBILITY.md).
+
+        Please don't include serial numbers, community strings, SNMPv3 passwords, public IP addresses or host names.
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor
+      placeholder: MikroTik
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: hEX S (RB760iGS)
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware or OS version
+      placeholder: RouterOS 7.20
+    validations:
+      required: true
+  - type: dropdown
+    id: device-type
+    attributes:
+      label: HLMT device type used
+      options:
+        - Router
+        - Firewall
+        - Switch
+        - Access point
+        - Server
+        - NAS
+        - Container
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: hlmt-version
+    attributes:
+      label: HLMT version
+      placeholder: v0.4.0
+    validations:
+      required: true
+  - type: dropdown
+    id: snmp-version
+    attributes:
+      label: SNMP version used for polling
+      options:
+        - SNMPv3 (auth + privacy)
+        - SNMPv3 (auth only)
+        - SNMPv3 (no auth)
+        - SNMPv2c
+        - SNMPv1
+        - Not used / not supported by the device
+    validations:
+      required: true
+  - type: input
+    id: snmpv3-algorithms
+    attributes:
+      label: SNMPv3 algorithms (if v3)
+      placeholder: SHA-256 / AES-128
+  - type: checkboxes
+    id: metrics
+    attributes:
+      label: Supported metrics
+      description: Tick what shows correctly on the device's page in HLMT.
+      options:
+        - label: Up/down and uptime
+        - label: CPU %
+        - label: Memory %
+        - label: Disk space per volume
+        - label: Interface traffic in/out
+        - label: Interface link state
+        - label: Temperatures
+        - label: Disk / RAID health
+  - type: dropdown
+    id: syslog
+    attributes:
+      label: Syslog support
+      options:
+        - Works, events are tagged by a parser or HLMT's built-in rules
+        - Works, but events arrive untagged (a parser is needed)
+        - Partly works (explain below)
+        - Doesn't work (explain below)
+        - Device can't send syslog
+        - Not tested
+    validations:
+      required: true
+  - type: input
+    id: syslog-format
+    attributes:
+      label: Syslog format and transport
+      placeholder: RFC 3164 over UDP 514 / RFC 5424 / CEF
+  - type: dropdown
+    id: traps
+    attributes:
+      label: SNMP trap support
+      options:
+        - Works (v1/v2c traps)
+        - Works (SNMPv3 traps)
+        - Works (informs)
+        - Partly works (explain below)
+        - Doesn't work (explain below)
+        - Device can't send traps
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: realtime
+    attributes:
+      label: Realtime firewall view (firewalls and routers only)
+      options:
+        - Not applicable
+        - Works out of the box
+        - Works with a parser
+        - Doesn't work
+        - Not tested
+  - type: input
+    id: parsers
+    attributes:
+      label: Parsers used
+      description: Starter pack parsers or community parser files you used.
+      placeholder: "Fortinet starter parsers, parsers/other/mikrotik.json"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Setup notes and known issues
+      description: Settings you had to change, menus you used, anything that didn't work.
+  - type: textarea
+    id: sample-logs
+    attributes:
+      label: Sanitised sample log lines (optional)
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I've tested this myself on the device described.
+          required: true
+        - label: I've removed serial numbers, secrets, public IP addresses and host names.
+          required: true

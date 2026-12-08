@@ -1,0 +1,37 @@
+{
+  "format": "hlmt-parsers",
+  "version": 1,
+  "exported": "2026-12-08T00:00:00Z",
+  "parsers": [
+    {
+      "name": "Proxmox: task failed",
+      "description": "Any Proxmox task (VM start, backup, migration...) that ended with an error.",
+      "pattern": "end task UPID:(?P<node>[^:]+):[0-9A-F]+:[0-9A-F]+:[0-9A-F]+:(?P<task>[^:]+):(?P<vmid>[^:]*):(?P<user>[^:]+): (?P<status>.*(?:error|failed|unexpected status|interrupted|aborted).*)$",
+      "category": "Proxmox task",
+      "severity": 3,
+      "sample": "<3>Nov 24 10:00:00 pve pvedaemon[1500]: <root@pam> end task UPID:pve:0000A1B2:0012C3D4:6743ABCD:qmstart:101:root@pam: start failed: QEMU exited with code 1"
+    },
+    {
+      "name": "Proxmox: VM or container started/stopped",
+      "description": "Guests starting, stopping, rebooting and migrating.",
+      "pattern": "(?P<phase>starting|end) task UPID:(?P<node>[^:]+):[0-9A-F]+:[0-9A-F]+:[0-9A-F]+:(?P<task>qmstart|qmstop|qmshutdown|qmreboot|qmreset|qmsuspend|qmresume|vzstart|vzstop|vzshutdown|vzreboot|qmigrate|vzmigrate):(?P<vmid>\\d*):(?P<user>[^:]+):(?: (?P<status>.+))?",
+      "category": "VM",
+      "sample": "<6>Nov 24 10:00:00 pve pvedaemon[1500]: <root@pam> starting task UPID:pve:0000A1B2:0012C3D4:6743ABCD:qmstart:101:root@pam:\n<6>Nov 24 10:00:02 pve pvedaemon[1500]: <root@pam> end task UPID:pve:0000A1B2:0012C3D4:6743ABCD:qmstart:101:root@pam: OK"
+    },
+    {
+      "name": "Proxmox: backup job",
+      "description": "vzdump backup jobs starting and finishing.",
+      "pattern": "(?P<phase>starting|end) task UPID:(?P<node>[^:]+):[0-9A-F]+:[0-9A-F]+:[0-9A-F]+:vzdump:(?P<vmid>[^:]*):(?P<user>[^:]+):(?: (?P<status>.+))?",
+      "category": "Backup",
+      "sample": "<6>Nov 24 01:00:00 pve pvescheduler[2100]: <root@pam> starting task UPID:pve:00003A1B:0001F2C3:6743ABCD:vzdump::root@pam:"
+    },
+    {
+      "name": "Proxmox: cluster and quorum",
+      "description": "Corosync membership and quorum changes in a Proxmox cluster.",
+      "app": "^(?:corosync|pmxcfs)$",
+      "pattern": "(?:\\[(?P<part>QUORUM|TOTEM|KNET|CPG|MAIN) *\\] (?P<detail>.+)|(?P<detail>node (?:lost|has) quorum|.*quorum.*))",
+      "category": "Cluster",
+      "sample": "<5>Nov 24 10:00:00 pve corosync[1200]:   [QUORUM] This node is within the primary component and will provide service."
+    }
+  ]
+}

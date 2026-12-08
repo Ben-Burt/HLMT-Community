@@ -1,0 +1,66 @@
+{
+  "format": "hlmt-parsers",
+  "version": 1,
+  "exported": "2026-12-08T00:00:00Z",
+  "parsers": [
+    {
+      "name": "Palo Alto: traffic blocked",
+      "description": "PAN-OS TRAFFIC logs with subtype drop or deny (default syslog CSV format).",
+      "pattern": "[^,]*,[^,]*,(?P<serial>[^,]*),TRAFFIC,(?P<subtype>drop|deny),[^,]*,[^,]*,(?P<src>[^,]*),(?P<dst>[^,]*),[^,]*,[^,]*,(?P<rule>[^,]*),(?P<user>[^,]*),[^,]*,(?P<app>[^,]*),[^,]*,(?P<from>[^,]*),(?P<to>[^,]*),[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,(?P<sport>[^,]*),(?P<dport>[^,]*),[^,]*,[^,]*,[^,]*,(?P<proto>[^,]*),(?P<action>[^,]*)",
+      "category": "Firewall block",
+      "sample": "<14>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,TRAFFIC,deny,2561,2026/11/24 10:00:00,203.0.113.9,192.168.1.20,0.0.0.0,0.0.0.0,block-inbound,,,ssh,vsys1,untrust,trust,ethernet1/1,,default,2026/11/24 10:00:00,0,1,51515,22,0,0,0x0,tcp,deny,74,74,0,1,2026/11/24 10:00:00,0,any,0,123456,0x0,AU,AU,0,1,0,policy-deny"
+    },
+    {
+      "name": "Palo Alto: traffic allowed",
+      "description": "PAN-OS TRAFFIC start/end logs for allowed sessions. Hidden by default because there are a lot.",
+      "pattern": "[^,]*,[^,]*,(?P<serial>[^,]*),TRAFFIC,(?P<subtype>start|end),[^,]*,[^,]*,(?P<src>[^,]*),(?P<dst>[^,]*),[^,]*,[^,]*,(?P<rule>[^,]*),(?P<user>[^,]*),[^,]*,(?P<app>[^,]*),[^,]*,(?P<from>[^,]*),(?P<to>[^,]*),[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,(?P<sport>[^,]*),(?P<dport>[^,]*),[^,]*,[^,]*,[^,]*,(?P<proto>[^,]*),(?P<action>allow)",
+      "category": "firewall",
+      "action": "hide",
+      "sample": "<14>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,TRAFFIC,end,2561,2026/11/24 10:00:00,192.168.1.20,8.8.8.8,198.51.100.2,8.8.8.8,allow-out,jsmith,,dns,vsys1,trust,untrust,ethernet1/2,ethernet1/1,default,2026/11/24 10:00:00,4242,1,53000,53,40000,53,0x400019,udp,allow,180,80,100,2,2026/11/24 09:59:59,0,any,0,123457,0x0,AU,US,0,1,1,aged-out"
+    },
+    {
+      "name": "Palo Alto: URL filtering",
+      "description": "PAN-OS URL filtering logs. Hidden by default because each page visit can log.",
+      "pattern": "[^,]*,[^,]*,(?P<serial>[^,]*),THREAT,(?P<subtype>url),[^,]*,[^,]*,(?P<src>[^,]*),(?P<dst>[^,]*),[^,]*,[^,]*,(?P<rule>[^,]*),(?P<user>[^,]*),[^,]*,(?P<app>[^,]*),[^,]*,(?P<from>[^,]*),(?P<to>[^,]*),[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,(?P<sport>[^,]*),(?P<dport>[^,]*),[^,]*,[^,]*,[^,]*,(?P<proto>[^,]*),(?P<action>[^,]*),(?P<target>\"[^\"]*\"|[^,]*),(?P<threat>\"[^\"]*\"|[^,]*),(?P<category>[^,]*),(?P<level>[^,]*)",
+      "category": "Web filter",
+      "action": "hide",
+      "sample": "<14>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,THREAT,url,2561,2026/11/24 10:00:00,192.168.1.20,198.51.100.34,198.51.100.2,198.51.100.34,allow-out,jsmith,,web-browsing,vsys1,trust,untrust,ethernet1/2,ethernet1/1,default,2026/11/24 10:00:00,4243,1,53001,80,40001,80,0x40b000,tcp,alert,\"example.com/\",(9999),computer-and-internet-info,informational,client-to-server"
+    },
+    {
+      "name": "Palo Alto: threat detected",
+      "description": "PAN-OS THREAT logs: antivirus, anti-spyware, vulnerability protection, WildFire and DoS.",
+      "pattern": "[^,]*,[^,]*,(?P<serial>[^,]*),THREAT,(?P<subtype>virus|spyware|vulnerability|wildfire|wildfire-virus|flood|scan|packet|file|data),[^,]*,[^,]*,(?P<src>[^,]*),(?P<dst>[^,]*),[^,]*,[^,]*,(?P<rule>[^,]*),(?P<user>[^,]*),[^,]*,(?P<app>[^,]*),[^,]*,(?P<from>[^,]*),(?P<to>[^,]*),[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,[^,]*,(?P<sport>[^,]*),(?P<dport>[^,]*),[^,]*,[^,]*,[^,]*,(?P<proto>[^,]*),(?P<action>[^,]*),(?P<target>\"[^\"]*\"|[^,]*),(?P<threat>\"[^\"]*\"|[^,]*),(?P<category>[^,]*),(?P<level>[^,]*)",
+      "category": "Threat",
+      "severity": 4,
+      "sample": "<12>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,THREAT,vulnerability,2561,2026/11/24 10:00:00,203.0.113.9,192.168.1.5,0.0.0.0,0.0.0.0,allow-web,,,web-browsing,vsys1,untrust,dmz,ethernet1/1,ethernet1/3,default,2026/11/24 10:00:00,4244,1,44321,443,0,0,0x2000,tcp,reset-both,\"login.php\",\"HTTP SQL Injection Attempt(38195)\",any,high,client-to-server"
+    },
+    {
+      "name": "Palo Alto: failed admin login",
+      "description": "Failed administrator or user authentication on the firewall (SYSTEM log).",
+      "pattern": "[^,]*,[^,]*,(?P<serial>[^,]*),SYSTEM,[^,]*,.*?failed authentication for user '(?P<user>[^']*)'(?:.*?Reason: (?P<reason>[^.]*))?(?:.*?From: (?P<src>[0-9a-fA-F.:]+))?",
+      "category": "auth",
+      "sample": "<12>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,SYSTEM,auth,2561,2026/11/24 10:00:00,,auth-fail,,0,0,general,medium,\"failed authentication for user 'admin'. Reason: Invalid username/password. From: 203.0.113.9.\",123458,0x0"
+    },
+    {
+      "name": "Palo Alto: admin login",
+      "description": "Successful sign-ins to the firewall (SYSTEM log).",
+      "pattern": "[^,]*,[^,]*,(?P<serial>[^,]*),SYSTEM,[^,]*,.*?(?:authenticated for user|logged in via [^ ]+ from [^ ]+ using [^ ]+ for user) '(?P<user>[^']*)'(?:.*?From: (?P<src>[0-9a-fA-F.:]+))?",
+      "category": "login",
+      "sample": "<14>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,SYSTEM,auth,2561,2026/11/24 10:00:00,,auth-success,,0,0,general,informational,\"authenticated for user 'admin'.  From: 192.168.1.10.\",123459,0x0"
+    },
+    {
+      "name": "Palo Alto: GlobalProtect VPN",
+      "description": "GlobalProtect connects and disconnects (SYSTEM globalprotect subtype, or the GLOBALPROTECT log on PAN-OS 9.1+).",
+      "pattern": "(?:,SYSTEM,globalprotect,[^,]*,[^,]*,[^,]*,(?P<event>[^,]*),.*?(?:User name: (?P<user>[^,.]+))?|,GLOBALPROTECT,[^,]*,[^,]*,[^,]*,[^,]*,(?P<event>[^,]*),(?P<stage>[^,]*),[^,]*,[^,]*,(?P<user>[^,]*))",
+      "category": "VPN",
+      "sample": "<14>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,SYSTEM,globalprotect,2561,2026/11/24 10:00:00,,globalprotectgateway-config-succ,GP-GW,0,0,general,informational,\"GlobalProtect gateway client configuration generated. User name: jsmith, Private IP: 10.10.10.2, Client version: 6.2.0, Device name: laptop, Client OS version: Windows, VPN type: Device Level VPN.\",123460,0x0"
+    },
+    {
+      "name": "Palo Alto: config change",
+      "description": "Commits and edits from the PAN-OS CONFIG log.",
+      "pattern": "[^,]*,[^,]*,(?P<serial>[^,]*),CONFIG,[^,]*,[^,]*,[^,]*,(?P<host>[^,]*),[^,]*,(?P<command>[^,]*),(?P<user>[^,]*),(?P<client>[^,]*),(?P<result>[^,]*),(?P<path>\"[^\"]*\"|[^,]*)",
+      "category": "Config change",
+      "sample": "<14>Nov 24 10:00:00 PA-440 1,2026/11/24 10:00:00,012801000001,CONFIG,0,2561,2026/11/24 10:00:00,192.168.1.10,,edit,admin,Web,Succeeded,\" vsys  vsys1 rulebase security rules  allow-out\",123461,0x0"
+    }
+  ]
+}

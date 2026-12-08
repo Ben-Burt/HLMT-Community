@@ -1,0 +1,36 @@
+# HLMT with Docker Compose.
+#
+#   docker compose up -d
+#
+# Then open http://<docker-host>:8080 and create the admin account. The
+# one-time setup code it asks for is in `docker logs hlmt`.
+# Point your devices' syslog at <docker-host>:514/udp and SNMP traps at
+# <docker-host>:162/udp. See guides/install-docker.md.
+services:
+  hlmt:
+    image: ghcr.io/ben-burt/hlmt:latest
+    container_name: hlmt
+    restart: unless-stopped
+    ports:
+      # host:container. To use other ports on the Docker host, change only
+      # the left-hand number and point your devices at it.
+      - "8080:8080/tcp"   # dashboard
+      - "514:514/udp"     # syslog
+      - "162:162/udp"     # SNMP traps
+    volumes:
+      - hlmt-data:/data   # hlmt.db and secret.key: back up both
+    environment:
+      TZ: UTC             # your time zone, e.g. Australia/Sydney
+      # HLMT starts as root only to give /data to this user and group, then
+      # switches to them. Set them to match a bind-mounted folder's owner
+      # (e.g. 1000 and 1000); 0 keeps it running as root.
+      PUID: "65532"
+      PGID: "65532"
+
+    # Host networking instead of the ports above: HLMT sees each device's
+    # real source IP on every Docker setup, at the cost of sharing the
+    # host's ports. Remove "ports:" and uncomment the next line.
+    # network_mode: host
+
+volumes:
+  hlmt-data:

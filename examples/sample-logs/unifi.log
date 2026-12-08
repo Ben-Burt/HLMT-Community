@@ -1,0 +1,37 @@
+# Sanitised example syslog lines, as used in the starter parsers' samples.
+# Public addresses use documentation ranges (192.0.2.x, 198.51.100.x, 203.0.113.x);
+# private addresses, names, MACs and serial numbers are made up.
+
+# UniFi: firewall blocked
+<4>Nov 24 10:00:00 UDM-SE kernel: [WAN_IN-D-2147483647] IN=eth8 OUT=br0 MAC=aa:bb:cc:dd:ee:ff SRC=203.0.113.9 DST=192.168.1.20 LEN=60 TOS=0x00 PREC=0x00 TTL=50 ID=0 DF PROTO=TCP SPT=51515 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0
+
+# UniFi: firewall allowed
+<6>Nov 24 10:00:00 UDM-SE kernel: [LAN_IN-A-4000] IN=br0 OUT=eth8 MAC=aa:bb:cc:dd:ee:ff SRC=192.168.1.20 DST=1.1.1.1 LEN=60 PROTO=UDP SPT=40000 DPT=53 LEN=40
+
+# UniFi: threat detected (IDS/IPS)
+<4>Nov 24 10:00:00 UDM-SE suricata[1234]: [1:2010935:3] ET SCAN Suspicious inbound to MSSQL port 1433 [Classification: Potentially Bad Traffic] [Priority: 2] {TCP} 203.0.113.9:44321 -> 192.168.1.5:1433
+
+# UniFi: Wi-Fi client joined or left
+<6>Nov 24 10:00:00 U6-Lite hostapd: ath2: STA 02:00:5e:10:00:06 IEEE 802.11: associated
+<6>Nov 24 10:05:00 U6-Lite stahtd: EVENT_STA_LEAVE ath2: 02:00:5e:10:00:06 / 2
+
+# DHCP lease handed out
+<6>Nov 24 10:00:00 UDM-SE dnsmasq-dhcp[2345]: DHCPACK(br0) 192.168.1.57 02:00:5e:10:00:06 Example-Phone
+
+# UniFi: Wi-Fi client roamed
+<14>Nov 30 13:02:11 Example-Gateway CEF:0|Ubiquiti|UniFi Network|9.3.33|403|WiFi Client Roamed|1|UNIFIcategory=Monitoring UNIFIsubCategory=WiFi UNIFIhost=Example Gateway UNIFIlastConnectedToDeviceName=AP Hallway UNIFIlastConnectedToDeviceMac=02:00:5e:10:00:01 UNIFIconnectedToDeviceName=AP Study UNIFIconnectedToDeviceMac=02:00:5e:10:00:02 UNIFIclientAlias=Example Phone UNIFIclientHostname=Example-Phone UNIFIclientIp=192.168.10.57 UNIFIclientMac=02:00:5e:10:00:06 UNIFIwifiName=Example-WiFi UNIFIwifiBand=5 GHz UNIFIutcTime=2026-12-01T02:02:11.120Z msg=Example Phone roamed from AP Hallway to AP Study.
+
+# UniFi: client connected or disconnected
+<12>Nov 30 13:05:40 Example-Gateway CEF:0|Ubiquiti|UniFi Network|9.3.33|401|WiFi Client Disconnected|2|UNIFIcategory=Monitoring UNIFIsubCategory=WiFi UNIFIhost=Example Gateway UNIFIlastConnectedToDeviceName=AP Study UNIFIlastConnectedToDeviceIp=192.168.10.161 UNIFIlastConnectedToDeviceMac=02:00:5e:10:00:02 UNIFIlastConnectedToDeviceModel=U6-Lite UNIFIclientAlias=Apple Watch UNIFIclientHostname=Apple-Watch UNIFIclientIp=192.168.10.178 UNIFIclientMac=02:00:5e:10:00:04 UNIFIwifiName=Example-WiFi UNIFIwifiBand=5 GHz UNIFIlastConnectedToWiFiRssi=-71 UNIFIduration=2h 14m msg=Apple Watch disconnected from Example-WiFi.
+<14>Nov 30 13:06:02 Example-Gateway CEF:0|Ubiquiti|UniFi Network|9.3.33|400|WiFi Client Connected|1|UNIFIcategory=Monitoring UNIFIsubCategory=WiFi UNIFIhost=Example Gateway UNIFIconnectedToDeviceName=AP Hallway UNIFIconnectedToDeviceMac=02:00:5e:10:00:01 UNIFIclientAlias=Apple Watch UNIFIclientHostname=Apple-Watch UNIFIclientIp=192.168.10.178 UNIFIclientMac=02:00:5e:10:00:04 UNIFIwifiName=Example-WiFi UNIFIwifiBand=5 GHz msg=Apple Watch connected to Example-WiFi.
+<14>Nov 30 13:07:15 Example-Gateway CEF:0|Ubiquiti|UniFi Network|9.3.33|410|Wired Client Disconnected|2|UNIFIcategory=Monitoring UNIFIsubCategory=Wired UNIFIhost=Example Gateway UNIFIlastConnectedToDeviceName=USW Enterprise 8 PoE UNIFIlastConnectedToDevicePort=5 UNIFIclientAlias=Office Printer UNIFIclientIp=192.168.10.40 UNIFIclientMac=02:00:5e:10:00:05 msg=Office Printer disconnected from USW Enterprise 8 PoE port 5.
+
+# UniFi: device offline
+<12>Nov 28 12:39:47 Example-Gateway CEF:0|Ubiquiti|UniFi Network|11.1.58|512|Device Offline|8|UNIFIcategory=UniFi Devices UNIFIhost=Example Gateway UNIFIdeviceMac=02:00:5e:10:00:01 UNIFIdeviceName=AP Hallway UNIFIdeviceModel=U7-Pro UNIFIdeviceIp=192.168.10.159 UNIFIdeviceVersion=8.8.14 UNIFIconnectedToDeviceName=USW Enterprise 8 PoE UNIFIconnectedToDevicePort=1 UNIFIconnectedToDeviceIp=192.168.10.55 UNIFIconnectedToDeviceMac=02:00:5e:10:00:03 UNIFIconnectedToDeviceModel=USW-Enterprise-8-PoE UNIFIconnectedToDeviceVersion=7.6.11 UNIFIreference=https://help.ui.com/hc/en-us/articles/7258465146519 UNIFIutcTime=2026-11-28T01:39:47.807Z msg=AP Hallway went offline.
+
+# UniFi: device online
+<14>Nov 28 12:44:02 Example-Gateway CEF:0|Ubiquiti|UniFi Network|11.1.58|513|Device Online|2|UNIFIcategory=UniFi Devices UNIFIhost=Example Gateway UNIFIdeviceMac=02:00:5e:10:00:01 UNIFIdeviceName=AP Hallway UNIFIdeviceModel=U7-Pro UNIFIdeviceIp=192.168.10.159 UNIFIdeviceVersion=8.8.14 UNIFIconnectedToDeviceName=USW Enterprise 8 PoE UNIFIconnectedToDevicePort=1 UNIFIconnectedToDeviceIp=192.168.10.55 UNIFIconnectedToDeviceMac=02:00:5e:10:00:03 UNIFIconnectedToDeviceModel=USW-Enterprise-8-PoE UNIFIconnectedToDeviceVersion=7.6.11 UNIFIreference=https://help.ui.com/hc/en-us/articles/7258465146519 UNIFIutcTime=2026-11-28T01:39:47.807Z msg=AP Hallway is back online.
+<14>Nov 28 12:50:10 Example-Gateway CEF:0|Ubiquiti|UniFi Network|11.1.58|514|Device Reconnected|2|UNIFIcategory=UniFi Devices UNIFIhost=Example Gateway UNIFIdeviceMac=02:00:5e:10:00:01 UNIFIdeviceName=AP Hallway UNIFIdeviceModel=U7-Pro UNIFIdeviceIp=192.168.10.159 UNIFIdeviceVersion=8.8.14 UNIFIconnectedToDeviceName=USW Enterprise 8 PoE UNIFIconnectedToDevicePort=1 UNIFIconnectedToDeviceIp=192.168.10.55 UNIFIconnectedToDeviceMac=02:00:5e:10:00:03 UNIFIconnectedToDeviceModel=USW-Enterprise-8-PoE UNIFIconnectedToDeviceVersion=7.6.11 UNIFIreference=https://help.ui.com/hc/en-us/articles/7258465146519 UNIFIutcTime=2026-11-28T01:39:47.807Z msg=AP Hallway reconnected.
+
+# UniFi: other device event
+<14>Nov 28 12:44:02 Example-Gateway CEF:0|Ubiquiti|UniFi Network|11.1.58|520|Device Restarted|2|UNIFIcategory=UniFi Devices UNIFIhost=Example Gateway UNIFIdeviceMac=02:00:5e:10:00:01 UNIFIdeviceName=AP Hallway UNIFIdeviceModel=U7-Pro UNIFIdeviceIp=192.168.10.159 UNIFIdeviceVersion=8.8.14 UNIFIconnectedToDeviceName=USW Enterprise 8 PoE UNIFIconnectedToDevicePort=1 UNIFIconnectedToDeviceIp=192.168.10.55 UNIFIconnectedToDeviceMac=02:00:5e:10:00:03 UNIFIconnectedToDeviceModel=USW-Enterprise-8-PoE UNIFIconnectedToDeviceVersion=7.6.11 UNIFIreference=https://help.ui.com/hc/en-us/articles/7258465146519 UNIFIutcTime=2026-11-28T01:39:47.807Z msg=AP Hallway was restarted.

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability (private)
+    url: https://github.com/Ben-Burt/HLMT-Community/blob/main/SECURITY.md
+    about: Please don't open a public issue. Email support@hlmt.io with "Security" in the subject line.
+  - name: Ask the community
+    url: https://github.com/Ben-Burt/HLMT-Community/discussions
+    about: Questions, ideas and show-and-tell in GitHub Discussions.
+  - name: HLMT website and install instructions
+    url: https://www.hlmt.io
+    about: Downloads, installation, pricing and the licence agreement.
