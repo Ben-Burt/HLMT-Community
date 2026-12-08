@@ -9,12 +9,10 @@
 name: Validate parsers
 
 on:
+  # Every pull request, not only ones touching parsers: "validate" is a
+  # required check on main, and a required check that never starts would
+  # block docs-only pull requests. It takes well under a minute.
   pull_request:
-    paths:
-      - "parsers/**"
-      - "examples/**.json"
-      - "tools/validate-parsers/**"
-      - ".github/workflows/validate-parsers.yml"
   push:
     branches: [main]
     paths:
