@@ -42,7 +42,7 @@ moves to Verified after the HLMT developer has tested it.
 | Unraid | 🟨 Starter parsers only (HLMT also runs on Unraid via its template) | | | | [unraid](parsers/unraid/) |
 | Linux (rsyslog, sshd, net-snmp) | 🟨 Starter parsers only | | | | [linux](parsers/linux/) |
 | MikroTik | ⬜ Testing requested | | | | |
-| pfSense | ⬜ Testing requested | | | | |
+| pfSense | ⬜ Testing requested | | | | [pfsense](parsers/pfsense/) |
 | OPNsense | ⬜ Testing requested | | | | |
 | TrueNAS | ⬜ Testing requested | | | | |
 | TP-Link Omada | ⬜ Testing requested | | | | |
