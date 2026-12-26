@@ -10,14 +10,23 @@
 
 | Parser | Category | Action |
 |---|---|---|
-| Palo Alto: traffic blocked | Firewall block | tag |
-| Palo Alto: traffic allowed | firewall | hide |
-| Palo Alto: URL filtering | Web filter | hide |
-| Palo Alto: threat detected | Threat | tag |
-| Palo Alto: failed admin login | auth | tag |
-| Palo Alto: admin login | login | tag |
-| Palo Alto: GlobalProtect VPN | VPN | tag |
-| Palo Alto: config change | Config change | tag |
+| Palo Alto Networks: traffic blocked | Firewall block | tag |
+| Palo Alto Networks: traffic allowed | firewall | hide |
+| Palo Alto Networks: URL filtering | Web filter | hide |
+| Palo Alto Networks: threat detected | Threat | tag |
+| Palo Alto Networks: failed admin login | auth | tag |
+| Palo Alto Networks: admin login | login | tag |
+| Palo Alto Networks: GlobalProtect VPN | VPN | tag |
+| Palo Alto Networks: config change | Config change | tag |
+
+The file matches the starter pack in HLMT v0.4.7. In HLMT v0.4.6 and later with HLMT Pro, the threat parser also files threats under **Security**, with the attacker's address and the firewall's own severity.
+
+## If you already have the older parsers
+
+Earlier copies of this file named the parsers `Palo Alto: ...`, and their threat parser didn't file anything under Security.
+
+- **You added them from the starter pack, or had them when you updated to v0.4.6 or later:** there's nothing to do. HLMT renamed them for you, and updated the threat parser unless you had edited it.
+- **Your Parsers page still lists `Palo Alto: ...` parsers:** remove those, then import this file. HLMT only skips parsers with the same name and pattern, so importing without removing the old ones leaves you with both, and the old ones, being higher in the list, still win.
 
 ## Sending logs to HLMT
 
