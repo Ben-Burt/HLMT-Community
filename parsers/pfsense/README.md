@@ -6,7 +6,7 @@
 
 ## Files
 
-- [`pfsense-parsers.json`](./pfsense-parsers.json): 6 parsers. Download it and add it in HLMT with **Parsers → Import**. No HLMT update is needed; it was checked with HLMT v0.4.7.
+- [`pfsense-parsers.json`](./pfsense-parsers.json): 6 parsers. Download it and add it in HLMT with **Parsers → Import**. No HLMT update is needed; it was checked with HLMT v0.4.7. From the next HLMT release the same six parsers are in the built-in starter pack (**Parsers → Starter pack**), and the Realtime view reads pfSense firewall logs even without them.
 
 | Parser | Category | Action |
 |---|---|---|
