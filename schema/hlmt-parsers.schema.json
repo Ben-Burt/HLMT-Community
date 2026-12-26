@@ -36,7 +36,31 @@
         "severity": { "type": "integer", "minimum": -1, "maximum": 7, "description": "Syslog severity to set (0 emergency ... 7 debug). Leave out to keep the event's own." },
         "action": { "enum": ["tag", "hide", "drop"], "default": "tag", "description": "tag: set the category; hide: set it and hide from default views; drop: don't store the event." },
         "enabled": { "type": "boolean", "default": true },
-        "sample": { "type": "string", "maxLength": 20000, "description": "Sanitised example log lines, one per line. Shown in the parser's tester." }
+        "sample": { "type": "string", "maxLength": 20000, "description": "Sanitised example log lines, one per line. Shown in the parser's tester." },
+        "security": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fields"],
+          "description": "Also file matches under Security (HLMT Pro, v0.4.6 and later). Older versions ignore it.",
+          "properties": {
+            "honeypot": { "type": "string", "description": "What found it, shown as \"Detected by\"." },
+            "category": { "enum": ["connection", "login", "command", "download", "alert", "web", "other"] },
+            "message": { "type": "string", "maxLength": 512, "description": "Text for the event. {{name}} puts in a captured field." },
+            "fields": {
+              "type": "object",
+              "minProperties": 1,
+              "description": "Security event field (src_ip, signature, severity...) to the named group that fills it, or a list tried in order.",
+              "additionalProperties": {
+                "anyOf": [
+                  { "type": "string", "minLength": 1, "maxLength": 128 },
+                  { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 128 } }
+                ]
+              }
+            },
+            "redact": { "type": "array", "items": { "type": "string" } },
+            "count_only": { "type": "array", "items": { "type": "object" } }
+          }
+        }
       },
       "allOf": [
         {

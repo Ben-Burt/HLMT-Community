@@ -45,6 +45,27 @@ func TestErrors(t *testing.T) {
 	}
 }
 
+func TestSecurityMapping(t *testing.T) {
+	file := func(sec string) string {
+		return `{"format":"hlmt-parsers","version":1,"parsers":[{"name":"x","pattern":"threat (?P<threat>\\S+) from (?P<src>\\S+)","category":"c","sample":"threat worm from 203.0.113.9","security":` + sec + `}]}`
+	}
+	for name, c := range map[string]struct {
+		sec              string
+		errors, warnings int
+	}{
+		"good":              {`{"honeypot":"X","category":"alert","fields":{"src_ip":"src","signature":["threat","message"]},"message":"{{threat}}"}`, 0, 0},
+		"no fields":         {`{"category":"alert"}`, 1, 0},
+		"unknown field":     {`{"fields":{"attacker":"src"}}`, 1, 0},
+		"unknown category":  {`{"category":"scary","fields":{"src_ip":"src"}}`, 1, 0},
+		"unknown key":       {`{"fields":{"src_ip":"src"},"script":"x"}`, 1, 0},
+		"name not captured": {`{"fields":{"src_ip":"source"}}`, 0, 1},
+	} {
+		if r := run(t, file(c.sec)); r.errors != c.errors || r.warnings != c.warnings {
+			t.Errorf("%s: errors=%d warnings=%d, want %d and %d", name, r.errors, r.warnings, c.errors, c.warnings)
+		}
+	}
+}
+
 func TestDropNeedsNoCategory(t *testing.T) {
 	r := run(t, `{"format":"hlmt-parsers","version":1,"parsers":[{"name":"x","pattern":"noise","action":"drop","sample":"noise"}]}`)
 	if r.errors != 0 {

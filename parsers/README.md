@@ -106,6 +106,7 @@ This is the format HLMT writes when you click **Export** and reads on
 | `action` | No | `"tag"` | `"tag"`, `"hide"` or `"drop"`. |
 | `enabled` | No | `true` | `false` imports the parser switched off. |
 | `sample` | Strongly recommended | | Sanitised example lines, one per line (`\n` in JSON), up to 20,000 characters. They're loaded into the parser's tester. |
+| `security` | No | | Also files matches under **Security** (HLMT Pro, v0.4.6 and later; older versions ignore it). Maps named groups to security event fields, e.g. `{"honeypot": "Palo Alto Networks", "category": "alert", "fields": {"src_ip": "src", "signature": "threat"}}`. |
 
 HLMT also accepts a bare JSON list of parsers when you **paste** into the
 import box, but files in this library must use the full format above.
