@@ -23,11 +23,11 @@ same JSON format HLMT exports and imports.
 | [`proxmox/`](proxmox/) | Proxmox VE tasks, guests, vzdump backups, corosync quorum | 4 |
 | [`unraid/`](unraid/) | Web UI sign-ins, array, disk errors, parity, Unraid notifications | 9 |
 | [`linux/`](linux/) | SSH logins and failures, time sync and cron noise | 4 |
-| [`pfsense/`](pfsense/) | pfSense firewall logs, web UI sign-ins, gateway alarms (not in the starter pack: import the file) | 6 |
+| [`pfsense/`](pfsense/) | pfSense firewall logs, web UI sign-ins, gateway alarms (joins the starter pack in the next HLMT release; until then, import the file) | 6 |
 | [`other/`](other/) | Community parsers for anything else (MikroTik, OPNsense, TrueNAS...) | 0 so far |
 
 The `*-starter.json` files are exports of HLMT's built-in **starter pack**
-(59 parsers in v0.4.0), with sample logs sanitised. If you're on HLMT, the
+(59 parsers as of v0.4.7), with sample logs sanitised. If you're on HLMT, the
 quickest way to add them is **Parsers → Starter pack** inside HLMT; the
 files here are for reference, review and building on.
 

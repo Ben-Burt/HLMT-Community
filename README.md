@@ -25,6 +25,7 @@ The free stacks are powerful, but you end up maintaining a monitoring system ins
 - Live firewall traffic visualisation.
 - CPU, memory, disk, temperature and interface monitoring.
 - Customisable syslog parsers, with a live tester and import/export.
+- Plugins that add support for home lab apps such as Proxmox VE, Pi-hole and AdGuard Home (HLMT Pro).
 - Device grouping and configurable polling intervals.
 - Local data storage.
 - Docker, Proxmox and Unraid deployments.
@@ -97,7 +98,26 @@ Have a device that isn't listed? We'd love to hear from you: open a [device comp
 
 HLMT supports custom regular expression-based syslog parsers that can classify events, extract fields and filter unwanted messages.
 
-Parsers can be created, tested, imported and exported through the HLMT web interface. This repository has HLMT's 59 starter parsers in the same format, ready to review and build on, and is growing a library of community-contributed parsers across different vendors and platforms.
+Parsers can be created, tested, imported and exported through the HLMT web interface. This repository has HLMT's 59 starter parsers (as of v0.4.7) in the same format, plus pfSense parsers that join the starter pack in the next HLMT release, ready to review and build on, and is growing a library of community-contributed parsers across different vendors and platforms.
+
+## Plugins
+
+A plugin adds support for one app in a single file: its parsers, a dashboard and starter alert rules, and for some apps a connection that reads the app over its API. In HLMT, open **Plugins** and pick one from the catalogue, which is signed with the HLMT release key. Plugins are part of HLMT Pro.
+
+The catalogue today:
+
+| Plugin | What it reads | Adds |
+|---|---|---|
+| Proxmox VE | VMs, containers, storage pools and backups, over the Proxmox API (read-only API token) | Proxmox dashboard; alerts when a guest stops, storage passes 85% or the connection drops |
+| Pi-hole | Queries, blocking, clients, upstream servers and top domains, over the Pi-hole v6 API (app password) | Pi-hole dashboard; alerts when it's down, blocking is off or it reports problems |
+| AdGuard Home | Queries, blocking, protection status, top clients and domains, recent blocks and filter lists, over its HTTP API | AdGuard Home dashboard; alerts when it's down, protection is off, DNS stops or lookups are slow |
+| Technitium DNS | Queries, blocking, cache, top clients and domains, over its HTTP API (read-only token) | DNS dashboard; alerts when it's down or failures pass 5% |
+| UniFi threat management | IDS/IPS threats and honeypot hits from UniFi gateways, from syslog | UniFi threats dashboard, alerts, filing under Security |
+| Palo Alto Networks threat logs | PAN-OS THREAT logs from syslog (traffic logs are left to the starter parsers) | Threats dashboard, alerts for high and critical threats |
+| OpenCanary | OpenCanary honeypot alerts from syslog | Canaries dashboard, alerts when a canary is touched |
+| T-Pot | Events from a T-Pot honeypot, sorted into HLMT's Security pages | T-Pot dashboard and alerts |
+
+The list is also on [hlmt.io](https://hlmt.io/#plugins). Want a plugin for an app you run? Ask in a [feature request](https://github.com/Ben-Burt/HLMT-Community/issues/new/choose).
 
 ### Contributing a Parser
 
