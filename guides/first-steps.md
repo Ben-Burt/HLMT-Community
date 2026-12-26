@@ -20,7 +20,8 @@ Open `http://<hlmt-ip>:8080`. The first visit asks for:
 - **Passkeys:** once two-factor is on, *Settings → Account → Passkeys* can
   add Touch ID, Windows Hello, a phone or a security key. Browsers only
   allow passkeys over HTTPS with a host name (or `http://localhost`), not on
-  a bare IP address. See [reverse-proxy-https.md](reverse-proxy-https.md).
+  a bare IP address. Turn HTTPS on under *Settings → HTTPS* (see
+  [reverse-proxy-https.md](reverse-proxy-https.md)).
 - **More people:** *Settings → Users*. **Admins** can change everything;
   **Viewers** can look at the dashboard, graphs, events and parsers but
   can't change settings.
