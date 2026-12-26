@@ -21,7 +21,7 @@ Installation and configuration guides for HLMT. The official website,
 
 - [Updating HLMT](updating.md)
 - [Backups and the secret key](backups.md)
-- [Reverse proxy, HTTPS and network restrictions](reverse-proxy-https.md)
+- [HTTPS, reverse proxies and network restrictions](reverse-proxy-https.md)
 - [Troubleshooting](troubleshooting.md)
 
 Community guides are welcome: see [CONTRIBUTING.md](../CONTRIBUTING.md).

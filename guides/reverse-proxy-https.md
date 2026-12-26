@@ -1,14 +1,36 @@
-# Reverse proxy, HTTPS and network restrictions
+# HTTPS, reverse proxies and network restrictions
 
 HLMT serves plain HTTP on port 8080 by default, which is fine on a trusted
-home network. For HTTPS (needed for passkeys), put it behind a reverse proxy
-or let HLMT serve HTTPS itself.
+home network. HTTPS (needed for passkeys) is one click in the app: you
+don't need a reverse proxy for it.
 
-Proxmox and Debian installs read these settings from
-`/etc/hlmt/config.yaml`; Docker uses the environment variables shown.
-Restart HLMT after changing them.
+## HTTPS in one click
+
+Open **Settings → HTTPS** and turn it on. It applies straight away, with
+no restart and no config file.
+
+- **Port.** HTTPS answers on port 8443 by default, and the dashboard port
+  (8080) redirects there. You can pick another port, such as 443, or the
+  dashboard's own port. With Docker, publish it (`-p 8443:8443`; the
+  compose file and Unraid template already do).
+- **Plain HTTP.** Choose **Redirect to HTTPS** (the default), **Also serve
+  HTTP**, or **Off**.
+- **Host name** (optional), such as `hlmt.home.lan`. Add it to your DNS
+  first, and use a name with a dot: passkeys only work over HTTPS with a
+  host name like this, never on a bare IP address.
+- **Certificate.** HLMT makes a self-signed certificate, which browsers ask
+  you to accept once. To avoid that, upload your own (for example Let's
+  Encrypt's `fullchain.pem` and `privkey.pem`, or one from your own CA)
+  under **Upload a certificate**.
+
+Locked yourself out? `hlmt -disable-https` turns it off again.
 
 ## Behind a reverse proxy
+
+Only needed if you already run a proxy (Caddy, Nginx, Traefik, a tunnel)
+and want HLMT behind it. Proxmox and Debian installs read these settings
+from `/etc/hlmt/config.yaml`; Docker uses the environment variables shown.
+Restart HLMT after changing them.
 
 Tell HLMT the proxy's address so it trusts the proxy's
 `X-Forwarded-For` and `X-Forwarded-Proto` headers. Without this, every
@@ -53,25 +75,10 @@ server {
 Keep the `Host` header as the browser sent it: HLMT refuses form posts
 whose origin doesn't match the host.
 
-## HTTPS from HLMT itself
-
-Point it at a PEM certificate and key, or let it make a self-signed one
-(browsers ask you to accept it once):
-
-```yaml
-listen:
-  http: ":8443"
-  tls_cert: /etc/hlmt/cert.pem
-  tls_key: /etc/hlmt/key.pem
-  # or instead of the two lines above:
-  # tls: self-signed
-```
-
-Docker: `HLMT_TLS=self-signed`, or `HLMT_TLS_CERT` and `HLMT_TLS_KEY`.
-
 ## Only allow certain networks
 
-To refuse the dashboard to anyone outside your own networks:
+To refuse the dashboard to anyone outside your own networks, add this to
+`/etc/hlmt/config.yaml` (and restart HLMT):
 
 ```yaml
 http:
