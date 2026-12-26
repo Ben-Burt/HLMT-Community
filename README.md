@@ -78,7 +78,8 @@ HLMT supports standard SNMP monitoring across a range of network devices, server
 | Cisco | 🟨 Starter parsers available |
 | Unraid | 🟨 Starter parsers available |
 | Linux | 🟨 Starter parsers available |
-| MikroTik, pfSense, OPNsense, TrueNAS, TP-Link Omada, Aruba, Juniper, Check Point, QNAP | ⬜ Community testing requested |
+| pfSense | 🟨 Parsers available, community testing requested |
+| MikroTik, OPNsense, TrueNAS, TP-Link Omada, Aruba, Juniper, Check Point, QNAP | ⬜ Community testing requested |
 
 Parser availability does not necessarily indicate full device compatibility. Community-reported results are listed separately and are never shown as verified. Full details: [COMPATIBILITY.md](COMPATIBILITY.md).
 

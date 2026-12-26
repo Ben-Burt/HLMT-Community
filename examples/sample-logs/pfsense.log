@@ -1,0 +1,24 @@
+# Sanitised example syslog lines, as used in the pfSense parsers' samples.
+# Public addresses use documentation ranges (192.0.2.x, 198.51.100.x, 203.0.113.x);
+# private addresses and names are made up.
+
+# pfSense: firewall blocked
+<134>Dec 23 10:00:00 filterlog[41234]: 4,,,1000000103,igb0,match,block,in,4,0x0,,52,54321,0,DF,6,tcp,60,203.0.113.9,192.0.2.10,51515,22,0,S,1234567890,,64240,,mss;sackOK;TS;nop;wscale
+<134>1 2026-12-23T10:00:01.123456+11:00 pfSense.home.arpa filterlog 41234 - - 5,,,1000000105,igb0,match,block,in,6,0x00,0x00000,58,UDP,17,72,2001:db8:1::9,2001:db8:2::10,40000,161,64
+<134>Dec 23 10:00:02 filterlog[41234]: 204,,,1000000204,igb1,bad-offset,block,in,4,0x0,,1,57263,0,none,2,igmp,56,192.168.1.20,224.0.0.251,datalength=32
+
+# pfSense: firewall allowed
+<134>Dec 23 10:00:00 filterlog[41234]: 83,,,1701234567,igb1,match,pass,in,4,0x0,,64,18292,0,DF,17,udp,72,192.168.1.20,1.1.1.1,40000,53,52
+<134>Dec 23 10:00:01 filterlog[41234]: 69,,,1000006765,igb0,match,pass,out,4,0x0,,31,42511,0,none,1,icmp,60,198.51.100.10,203.0.113.20,request,1,100140
+
+# pfSense: web UI sign-in
+<38>Dec 23 10:00:00 php-fpm[338]: /index.php: Successful login for user 'admin' from: 192.168.1.10 (Local Database)
+
+# pfSense: failed web UI sign-in
+<36>Dec 23 10:00:00 php-fpm[338]: /index.php: webConfigurator authentication error for user 'admin' from: 203.0.113.9
+
+# pfSense: gateway alarm
+<28>Dec 23 10:00:00 dpinger[11000]: WAN_GW 198.51.100.1: Alarm latency 4807us stddev 1790us loss 21%
+
+# pfSense: gateway recovered
+<28>Dec 23 10:05:00 dpinger[11000]: WAN_GW 198.51.100.1: Clear latency 4464us stddev 1028us loss 5%

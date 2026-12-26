@@ -1,7 +1,7 @@
 # Other vendors
 
 Community parsers for vendors and products without their own folder, such as
-MikroTik, OPNsense, pfSense, TrueNAS, TP-Link Omada, Aruba, Juniper,
+MikroTik, OPNsense, TrueNAS, TP-Link Omada, Aruba, Juniper,
 Check Point, QNAP, Home Assistant, Pi-hole or anything else that sends syslog
 or SNMP traps.
 
