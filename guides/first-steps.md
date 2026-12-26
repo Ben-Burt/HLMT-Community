@@ -45,7 +45,7 @@ UDP 162. See [Sending syslog](sending-syslog.md) and
 ## 5. Add parsers
 
 *Parsers → Starter pack* adds ready-made parsers for UniFi, Synology,
-Proxmox, Unraid, SSH, Fortinet, Cisco and Palo Alto. Community parsers
+Proxmox, Unraid, SSH, Fortinet, Cisco and Palo Alto Networks. Community parsers
 are in [parsers/](../parsers/README.md).
 
 ## Plans

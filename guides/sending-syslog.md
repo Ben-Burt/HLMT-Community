@@ -34,7 +34,7 @@ Replace `<hlmt-ip>` with HLMT's address (the LXC's IP, or the Docker host).
   `<hlmt-ip>`, port `514`, protocol **UDP**, **Apply**. See the
   [Unraid parsers](../parsers/unraid/README.md) for forwarding Unraid's own
   notifications.
-- **Palo Alto, Fortinet, Cisco, pfSense**: see the setup notes in each vendor's
+- **Palo Alto Networks, Fortinet, Cisco, pfSense**: see the setup notes in each vendor's
   folder under [parsers/](../parsers/README.md).
 
 ## Firewall logs and the Realtime view
