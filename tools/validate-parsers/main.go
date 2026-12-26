@@ -59,6 +59,58 @@ type parser struct {
 	Action      string `json:"action,omitempty"`
 	Enabled     *bool  `json:"enabled,omitempty"`
 	Sample      string `json:"sample,omitempty"`
+	// Security also files matches under Security (HLMT Pro, v0.4.6 and
+	// later). Older versions ignore it.
+	Security *securityMapping `json:"security,omitempty"`
+}
+
+// securityMapping says which parser fields fill a security event.
+type securityMapping struct {
+	Fields    map[string]paths `json:"fields"`
+	Honeypot  string           `json:"honeypot,omitempty"`
+	Redact    []string         `json:"redact,omitempty"`
+	CountOnly []countOnly      `json:"count_only,omitempty"`
+	Category  string           `json:"category,omitempty"`
+	Message   string           `json:"message,omitempty"`
+}
+
+type countOnly struct {
+	Honeypots []string `json:"honeypots,omitempty"`
+	Field     string   `json:"field,omitempty"`
+	Is        []string `json:"is,omitempty"`
+	Not       []string `json:"not,omitempty"`
+}
+
+// paths is one field name or a list of them, tried in order.
+type paths []string
+
+func (p *paths) UnmarshalJSON(b []byte) error {
+	var one string
+	if json.Unmarshal(b, &one) == nil {
+		*p = paths{one}
+		return nil
+	}
+	var many []string
+	if err := json.Unmarshal(b, &many); err != nil {
+		return fmt.Errorf("security fields take a name or a list of names: %w", err)
+	}
+	*p = many
+	return nil
+}
+
+// Security event fields and categories HLMT accepts.
+var securityFields = set("ts", "honeypot", "category", "event_type", "severity", "src_ip", "src_port", "dst_ip",
+	"dst_port", "transport", "protocol", "country", "asn", "as_org", "username", "signature", "cve",
+	"malware_hash", "message")
+
+var securityCategories = set("connection", "login", "command", "download", "alert", "web", "other")
+
+func set(names ...string) map[string]bool {
+	m := map[string]bool{}
+	for _, n := range names {
+		m[n] = true
+	}
+	return m
 }
 
 type report struct {
@@ -278,6 +330,10 @@ func checkParser(r *report, file, where string, p parser) {
 		}
 	}
 
+	if p.Security != nil {
+		checkSecurity(fail, warn, *p.Security, msgRe.SubexpNames())
+	}
+
 	if strings.TrimSpace(p.Sample) == "" {
 		warn(`no "sample" lines: add one or more sanitised example log lines so reviewers can check the parser`)
 		return
@@ -300,6 +356,51 @@ func checkParser(r *report, file, where string, p parser) {
 	}
 	for _, problem := range personalData(p.Sample) {
 		warn("sample may not be sanitised: " + problem)
+	}
+}
+
+// checkSecurity applies the checks HLMT makes on a security mapping, and
+// warns about names the pattern doesn't capture.
+func checkSecurity(fail, warn func(string), m securityMapping, groups []string) {
+	if len(m.Fields) == 0 {
+		fail(`"security" must map at least one field`)
+	}
+	known := set(groups...)
+	for _, n := range []string{"message", "app", "sender"} {
+		known[n] = true
+	}
+	keys := make([]string, 0, len(m.Fields))
+	for k := range m.Fields {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		ps := m.Fields[k]
+		if !securityFields[k] {
+			fail(fmt.Sprintf(`"security" has an unknown field %q`, k))
+		}
+		if len(ps) == 0 || len(ps) > 8 {
+			fail(fmt.Sprintf(`"security" field %q needs 1 to 8 names`, k))
+		}
+		for _, p := range ps {
+			switch {
+			case p == "" || len(p) > 128:
+				fail(fmt.Sprintf(`"security" field %q has an empty or long name`, k))
+			case !known[p]:
+				warn(fmt.Sprintf(`"security" field %q uses %q, which the pattern doesn't capture`, k, p))
+			}
+		}
+	}
+	if m.Category != "" && !securityCategories[m.Category] {
+		fail(fmt.Sprintf(`"security" has an unknown category %q`, m.Category))
+	}
+	if len(m.Message) > 512 {
+		fail(`"security" message is over 512 characters`)
+	}
+	for _, c := range m.CountOnly {
+		if c.Field != "" && !securityFields[c.Field] {
+			fail(fmt.Sprintf(`"security" count_only has an unknown field %q`, c.Field))
+		}
 	}
 }
 
