@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Ben-Burt/HLMT-Community/blob/main/schema/hlmt-parsers.schema.json",
+  "$id": "https://github.com/hlmt-io/HLMT-Community/blob/main/schema/hlmt-parsers.schema.json",
   "title": "HLMT parser file",
   "description": "A file of HLMT syslog/trap parsers, as exported from HLMT's Parsers page (format hlmt-parsers, version 1). For editor hints only: the validator in tools/validate-parsers is what CI uses, and it also compiles each pattern with Go's RE2 regular expression engine.",
   "type": "object",

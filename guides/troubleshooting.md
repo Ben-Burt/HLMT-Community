@@ -1,8 +1,8 @@
 # Troubleshooting
 
-Can't find your answer? Search [issues](https://github.com/Ben-Burt/HLMT-Community/issues)
-and [discussions](https://github.com/Ben-Burt/HLMT-Community/discussions), or
-open a [support request](https://github.com/Ben-Burt/HLMT-Community/issues/new?template=5-support.yml).
+Can't find your answer? Search [issues](https://github.com/hlmt-io/HLMT-Community/issues)
+and [discussions](https://github.com/hlmt-io/HLMT-Community/discussions), or
+open a [support request](https://github.com/hlmt-io/HLMT-Community/issues/new?template=5-support.yml).
 
 ## Where are HLMT's logs?
 

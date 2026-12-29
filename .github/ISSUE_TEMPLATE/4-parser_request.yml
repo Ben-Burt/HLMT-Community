@@ -10,7 +10,7 @@ body:
 
         Sanitise every line: replace public IP addresses with `192.0.2.x`, `198.51.100.x` or `203.0.113.x`, user names with `jsmith`, host names with `example-host`, and remove serial numbers, MAC addresses, domains and anything secret.
 
-        Want to write it yourself? See [parsers/README.md](https://github.com/Ben-Burt/HLMT-Community/blob/main/parsers/README.md).
+        Want to write it yourself? See [parsers/README.md](https://github.com/hlmt-io/HLMT-Community/blob/main/parsers/README.md).
   - type: input
     id: vendor
     attributes:

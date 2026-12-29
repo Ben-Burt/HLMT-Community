@@ -8,7 +8,7 @@
 # <docker-host>:162/udp. See guides/install-docker.md.
 services:
   hlmt:
-    image: ghcr.io/ben-burt/hlmt:latest
+    image: ghcr.io/hlmt-io/hlmt:latest
     container_name: hlmt
     restart: unless-stopped
     ports:

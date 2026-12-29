@@ -1,8 +1,11 @@
 # Install with Docker
 
-The HLMT image is public at `ghcr.io/ben-burt/hlmt` for **amd64** and
+The HLMT image is public at `ghcr.io/hlmt-io/hlmt` for **amd64** and
 **arm64** (a Raspberry Pi 4 or 5 works). Everything HLMT keeps is in one
 folder inside the container, `/data`.
+
+Installs that use the first address, `ghcr.io/ben-burt/hlmt`, keep getting
+every release. To switch, change the image name and update as usual.
 
 ## Docker Compose
 
@@ -19,7 +22,7 @@ docker logs hlmt        # shows the one-time setup code
 ```sh
 docker run -d --name hlmt --restart unless-stopped \
   -p 8080:8080 -p 514:514/udp -p 162:162/udp \
-  -v hlmt-data:/data ghcr.io/ben-burt/hlmt:latest
+  -v hlmt-data:/data ghcr.io/hlmt-io/hlmt:latest
 ```
 
 Open `http://<docker-host>:8080`, enter the setup code from `docker logs

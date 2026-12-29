@@ -1,3 +1,3 @@
-module github.com/Ben-Burt/HLMT-Community/tools/validate-parsers
+module github.com/hlmt-io/HLMT-Community/tools/validate-parsers
 
 go 1.24
