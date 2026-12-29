@@ -2,7 +2,7 @@
 
 **Covers:** pfSense firewall (filter) logs, web UI sign-ins and gateway monitoring.
 
-**Status:** written from Netgate's documented log formats and published sample logs. **Not yet tested on a real pfSense**, so check them against your own logs and please [report how it went](https://github.com/Ben-Burt/HLMT-Community/issues/new?template=3-device_compatibility.yml). For tested devices, see [COMPATIBILITY.md](../../COMPATIBILITY.md).
+**Status:** written from Netgate's documented log formats and published sample logs. **Not yet tested on a real pfSense**, so check them against your own logs and please [report how it went](https://github.com/hlmt-io/HLMT-Community/issues/new?template=3-device_compatibility.yml). For tested devices, see [COMPATIBILITY.md](../../COMPATIBILITY.md).
 
 ## Files
 

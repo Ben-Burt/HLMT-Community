@@ -59,7 +59,7 @@ Blank cells mean no verified or community result yet.
 
 ## Report a device
 
-Open a **[Device compatibility report](https://github.com/Ben-Burt/HLMT-Community/issues/new?template=3-device_compatibility.yml)**.
+Open a **[Device compatibility report](https://github.com/hlmt-io/HLMT-Community/issues/new?template=3-device_compatibility.yml)**.
 It asks for the vendor, model, firmware, SNMP version, which metrics work,
 syslog and trap support, and your HLMT version. Accepted reports are added
 to [device-compatibility/community/](device-compatibility/community/) and

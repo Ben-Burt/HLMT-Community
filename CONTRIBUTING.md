@@ -8,17 +8,17 @@ valuable as parsers.
 > HLMT is proprietary software. This repository holds community resources
 > only: parsers, compatibility reports, guides, examples and public release
 > notes. Bugs and feature requests for the application itself are welcome
-> as [issues](https://github.com/Ben-Burt/HLMT-Community/issues/new/choose).
+> as [issues](https://github.com/hlmt-io/HLMT-Community/issues/new/choose).
 
 ## Ways to contribute
 
 | You want to... | Do this |
 |---|---|
-| Report a bug in HLMT | [Bug report](https://github.com/Ben-Burt/HLMT-Community/issues/new?template=1-bug_report.yml) |
-| Suggest a feature | [Feature request](https://github.com/Ben-Burt/HLMT-Community/issues/new?template=2-feature_request.yml) |
-| Say how HLMT works with your device | [Device compatibility report](https://github.com/Ben-Burt/HLMT-Community/issues/new?template=3-device_compatibility.yml) |
-| Ask for a parser | [New parser request](https://github.com/Ben-Burt/HLMT-Community/issues/new?template=4-parser_request.yml) |
-| Get help installing or configuring | [Support request](https://github.com/Ben-Burt/HLMT-Community/issues/new?template=5-support.yml) or [Discussions](https://github.com/Ben-Burt/HLMT-Community/discussions) |
+| Report a bug in HLMT | [Bug report](https://github.com/hlmt-io/HLMT-Community/issues/new?template=1-bug_report.yml) |
+| Suggest a feature | [Feature request](https://github.com/hlmt-io/HLMT-Community/issues/new?template=2-feature_request.yml) |
+| Say how HLMT works with your device | [Device compatibility report](https://github.com/hlmt-io/HLMT-Community/issues/new?template=3-device_compatibility.yml) |
+| Ask for a parser | [New parser request](https://github.com/hlmt-io/HLMT-Community/issues/new?template=4-parser_request.yml) |
+| Get help installing or configuring | [Support request](https://github.com/hlmt-io/HLMT-Community/issues/new?template=5-support.yml) or [Discussions](https://github.com/hlmt-io/HLMT-Community/discussions) |
 | Share a parser | Pull request to [`parsers/`](parsers/README.md) |
 | Improve or add a guide | Pull request to [`guides/`](guides/) |
 | Report a security problem | **Privately**, see [SECURITY.md](SECURITY.md) |

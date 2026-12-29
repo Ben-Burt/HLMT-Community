@@ -4,7 +4,7 @@
 
 Self-hosted network monitoring, syslog, SNMP and live firewall visibility.
 
-[Website](https://www.hlmt.io) | [Install](https://www.hlmt.io/#install) | [Report a Bug](https://github.com/Ben-Burt/HLMT-Community/issues/new?template=1-bug_report.yml) | [Request a Feature](https://github.com/Ben-Burt/HLMT-Community/issues/new?template=2-feature_request.yml) | [Community Discussions](https://github.com/Ben-Burt/HLMT-Community/discussions)
+[Website](https://www.hlmt.io) | [Install](https://www.hlmt.io/#install) | [Report a Bug](https://github.com/hlmt-io/HLMT-Community/issues/new?template=1-bug_report.yml) | [Request a Feature](https://github.com/hlmt-io/HLMT-Community/issues/new?template=2-feature_request.yml) | [Community Discussions](https://github.com/hlmt-io/HLMT-Community/discussions)
 
 > This is the community hub for HLMT: parsers, device compatibility,
 > guides, bug reports, feature requests and release notes. The HLMT
@@ -84,7 +84,7 @@ HLMT supports standard SNMP monitoring across a range of network devices, server
 
 Parser availability does not necessarily indicate full device compatibility. Community-reported results are listed separately and are never shown as verified. Full details: [COMPATIBILITY.md](COMPATIBILITY.md).
 
-Have a device that isn't listed? We'd love to hear from you: open a [device compatibility report](https://github.com/Ben-Burt/HLMT-Community/issues/new?template=3-device_compatibility.yml). It asks for:
+Have a device that isn't listed? We'd love to hear from you: open a [device compatibility report](https://github.com/hlmt-io/HLMT-Community/issues/new?template=3-device_compatibility.yml). It asks for:
 
 - Manufacturer and model.
 - Firmware or operating system version.
@@ -117,7 +117,7 @@ The catalogue today:
 | OpenCanary | OpenCanary honeypot alerts from syslog | Canaries dashboard, alerts when a canary is touched |
 | T-Pot | Events from a T-Pot honeypot, sorted into HLMT's Security pages | T-Pot dashboard and alerts |
 
-The list is also on [hlmt.io](https://hlmt.io/#plugins). Want a plugin for an app you run? Ask in a [feature request](https://github.com/Ben-Burt/HLMT-Community/issues/new/choose).
+The list is also on [hlmt.io](https://hlmt.io/#plugins). Want a plugin for an app you run? Ask in a [feature request](https://github.com/hlmt-io/HLMT-Community/issues/new/choose).
 
 ### Contributing a Parser
 
@@ -141,7 +141,7 @@ docker run -d --name hlmt --restart unless-stopped \
   -p 514:514/udp \
   -p 162:162/udp \
   -v hlmt-data:/data \
-  ghcr.io/ben-burt/hlmt:latest
+  ghcr.io/hlmt-io/hlmt:latest
 ```
 
 Open the dashboard at `http://<docker-host>:8080`. The one-time setup code for the first admin account is in `docker logs hlmt`.
@@ -200,9 +200,9 @@ The MIT licence does not apply to the HLMT application, binaries or container im
 
 ## Support
 
-- General questions: [GitHub Discussions](https://github.com/Ben-Burt/HLMT-Community/discussions)
-- Bugs and feature requests: [GitHub Issues](https://github.com/Ben-Burt/HLMT-Community/issues)
-- Installation help: [guides](guides/README.md) and [support requests](https://github.com/Ben-Burt/HLMT-Community/issues/new?template=5-support.yml)
+- General questions: [GitHub Discussions](https://github.com/hlmt-io/HLMT-Community/discussions)
+- Bugs and feature requests: [GitHub Issues](https://github.com/hlmt-io/HLMT-Community/issues)
+- Installation help: [guides](guides/README.md) and [support requests](https://github.com/hlmt-io/HLMT-Community/issues/new?template=5-support.yml)
 - Security disclosures: support@hlmt.io
 - General enquiries: hello@hlmt.io
 

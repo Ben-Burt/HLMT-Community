@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Compatibility reports help everyone. Reports filed here are listed as **community-reported**: they haven't been tested by the HLMT developer, and a report doesn't mean HLMT officially supports the device. See [COMPATIBILITY.md](https://github.com/Ben-Burt/HLMT-Community/blob/main/COMPATIBILITY.md).
+        Compatibility reports help everyone. Reports filed here are listed as **community-reported**: they haven't been tested by the HLMT developer, and a report doesn't mean HLMT officially supports the device. See [COMPATIBILITY.md](https://github.com/hlmt-io/HLMT-Community/blob/main/COMPATIBILITY.md).
 
         Please don't include serial numbers, community strings, SNMPv3 passwords, public IP addresses or host names.
   - type: input
